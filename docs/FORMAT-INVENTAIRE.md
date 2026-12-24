@@ -136,6 +136,41 @@ Un fichier CSV (UTF-8 avec BOM, séparateur `;`) par objet : `articles`, `emplac
 
 - `GET /api/v1/inventaire?depuis=<curseur>` : objets modifiés, paginés.
 - `POST /api/v1/inventaire` : envoi d'une enveloppe ; réponse objet par objet (`cree`, `deja_recu`, `refuse` + raison).
-- Signature : la même que pour la console (`docs/reference/API-ADMIN-APPS.md`) : `X-JD-Time` (±120 s), `X-JD-Nonce` à usage unique, `X-JD-Sig` = `hex(HMAC-SHA256(clé, METHODE \n chemin \n heure \n nonce \n sha256(corps)))`, `X-JD-Idem` pour les écritures.
+- Signature : voir ci-dessous.
 - Une clé distincte par application et par organisation, révocable, jamais dans le dépôt.
 - Un mouvement reçu avec un `id` connu mais un contenu différent est refusé : l'historique ne se réécrit pas.
+
+### Signature (identique à la console)
+
+| En-tête | Contenu |
+|---|---|
+| `X-JD-Time` | heure Unix en secondes ; tolérance ±120 s |
+| `X-JD-Nonce` | 16 à 64 caractères hexadécimaux, à usage unique (conservés 5 minutes) |
+| `X-JD-Sig` | `hex(HMAC-SHA256(clé, chaîne))`, en minuscules |
+| `X-JD-Idem` | écritures seulement : 16 à 64 hexadécimaux, le même à chaque nouvel essai |
+| `X-JD-Key` | **propre à l'échange entre applications (proposition)** : identifiant public de la clé, pour que le serveur la retrouve ; hors signature |
+
+Chaîne signée, cinq éléments séparés par un saut de ligne `\n`, sans saut de ligne final :
+
+1. méthode en majuscules ;
+2. chemin tel que reçu, sans domaine, paramètres compris (`/api/v1/inventaire?depuis=abc`) ;
+3. valeur de `X-JD-Time` ;
+4. valeur de `X-JD-Nonce` ;
+5. SHA-256 hexadécimal du corps brut (corps vide pour un `GET`).
+
+La clé est utilisée telle quelle (octets UTF-8). Comparaison en temps constant (`hash_equals`). Réponse `401` sans détail en cas d'échec.
+
+Cas de test (clé publique, uniquement pour les tests) :
+
+| Élément | Valeur |
+|---|---|
+| clé | `cle-de-test-publique-ne-pas-utiliser` |
+| méthode, chemin | `POST`, `/api/v1/inventaire` |
+| heure, nonce | `1800000000`, `0123456789abcdef` |
+| corps | `{"format":"jard.inventaire","version":"1.0"}` |
+| SHA-256 du corps | `aa1e91f1346213d73920103d91233f78dad69438973d56301201d21c8998f9e7` |
+| `X-JD-Sig` | `58ba4b5ed1c4dc81030589ecea6a04d5cbb3faaea37bc28aeb05f0a7c238e778` |
+
+## 8. Prise en charge partielle
+
+Une application peut ne gérer que `suivi: "quantite"`. Elle refuse alors chaque article `unitaire` avec la raison `suivi_non_pris_en_charge`, ainsi que ses mouvements, sans jamais le convertir en quantité, et importe le reste.

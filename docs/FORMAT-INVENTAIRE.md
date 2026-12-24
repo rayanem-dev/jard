@@ -136,6 +136,6 @@ Un fichier CSV (UTF-8 avec BOM, séparateur `;`) par objet : `articles`, `emplac
 
 - `GET /api/v1/inventaire?depuis=<curseur>` : objets modifiés, paginés.
 - `POST /api/v1/inventaire` : envoi d'une enveloppe ; réponse objet par objet (`cree`, `deja_recu`, `refuse` + raison).
-- Signature : `HMAC-SHA256(clé, méthode + chemin avec paramètres + horodatage + empreinte du corps)` en en-tête, horodatage accepté à ±5 minutes, en-tête d'idempotence pour les écritures.
+- Signature : la même que pour la console (`docs/reference/API-ADMIN-APPS.md`) : `X-JD-Time` (±120 s), `X-JD-Nonce` à usage unique, `X-JD-Sig` = `hex(HMAC-SHA256(clé, METHODE \n chemin \n heure \n nonce \n sha256(corps)))`, `X-JD-Idem` pour les écritures.
 - Une clé distincte par application et par organisation, révocable, jamais dans le dépôt.
 - Un mouvement reçu avec un `id` connu mais un contenu différent est refusé : l'historique ne se réécrit pas.

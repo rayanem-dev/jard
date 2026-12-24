@@ -39,10 +39,10 @@ Un seul logiciel : le métier choisi à l'ouverture ne règle que les catégorie
 10. Utilisateurs, réglages, clés d'échange, aide (Naïm).
 
 ## 5. Modèle de données multisite (MySQL)
-Proposition : **tables préfixées par client** dans une base commune (le contrat vitrine permet aussi une base par client). À confirmer selon le modèle de Mahd et Sijil.
+Proposition : **base commune avec une colonne `client_id`** sur chaque table métier, comme Mahd (`docs/reference/mahd/`). Le filtre par client passe par une seule couche d'accès, testée pour l'isolation entre clients.
 
 - Commun : `clients`, `licences`, `editeurs`, `journal_admin`.
-- Par client : `utilisateurs`, `categories`, `articles`, `codes_barres`, `emplacements`, `mouvements`, `stocks`, `comptages`, `comptage_lignes`, `cles_api`, `journal`.
+- Métier (avec `client_id`) : `utilisateurs`, `categories`, `articles`, `codes_barres`, `emplacements`, `mouvements`, `stocks`, `comptages`, `comptage_lignes`, `cles_api`, `journal`.
 
 Règles :
 - `mouvements` : ajout seul (aucun `UPDATE` ni `DELETE` dans le code) ; correction par annulation.
@@ -65,10 +65,11 @@ Brique `inventaire` à proposer ensuite à la session « Librairie » : module J
 
 ## 8. API
 - **Échange entre applications** : voir `FORMAT-INVENTAIRE.md`, § 7.
-- **Console JawlaDev** : `/jawla-admin/v1/…` signée, clé propre à Jard, lecture des clients, évaluations et licences idempotentes (`X-JD-Idem`), aucune suppression, aucun mot de passe ni donnée métier. Le contrat exact (`docs/API-ADMIN-APPS.md` de la vitrine) reste à lire avant de coder.
+- **Console JawlaDev** (contrat : `docs/reference/API-ADMIN-APPS.md`) : `GET /jawla-admin/v1/ping` et `/clients` ; `POST /evaluation` et `/licence` (prolonger, fin, suspendre, réactiver, convertir). Signature `X-JD-Time` (±120 s), `X-JD-Nonce` à usage unique, `X-JD-Sig` ; `X-JD-Idem` pour les actions. Aucune suppression, aucun mot de passe ni donnée métier.
+- **Sauvegardes** (`docs/reference/SAUVEGARDES-MULTISITES.md`) : routes `sauvegardes`, `sauvegarde`, `restauration` ; 7 quotidiennes + 12 mensuelles, fichiers chiffrés hors du dossier web, manifeste par espace, sauvegarde automatique avant restauration.
 
 ## 9. Android (TWA)
-Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe TWA `com.jawladev.jard` avec `/.well-known/assetlinks.json`. Scan par la caméra dans la page. Hors ligne en version 1 : consultation seulement (à confirmer, voir questions).
+Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe TWA `com.jawladev.jard` avec `/.well-known/assetlinks.json`, sur le modèle `docs/reference/pompa-android/` (Bubblewrap, construit par GitHub Actions). Scan par la caméra dans la page. Hors ligne en version 1 : consultation seulement (à confirmer, voir questions).
 
 ## 10. Contrat vitrine et qualité
 `version.json`, `icon-512.png`, `nouveautes.json`, `naim-kb.json`, `.htaccess` de `lib`, version `AAAA.MM.JJ.n`, démo « Société Démo » (données fictives, remise à zéro chaque nuit), parcours de test complet FR / EN / AR, clair / sombre, 390 px. Kit commercial propre à Jard.

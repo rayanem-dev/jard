@@ -1,0 +1,114 @@
+# Format universel d'inventaire Jard (`jard.inventaire`), version 1.0 (projet)
+
+Statut : **proposition**, à valider avant tout développement.
+
+Ce format permet à Sila, Madar, Nadi, Lamsa, Masar, Boutika, Horeca et aux autres applications de lire et d'écrire un inventaire sans recoder un moteur.
+
+## 1. Principes
+
+1. **Rien n'est écrasé ni effacé.** Le stock est la somme des mouvements. Une erreur se corrige par un nouveau mouvement qui annule le précédent.
+2. **Identifiants stables et uniques** (ULID ou UUID), créés par l'application émettrice. Réenvoyer le même objet ne crée pas de doublon.
+3. **Quantités et montants en texte décimal** (`"2.5"`, jamais un nombre flottant).
+4. **Dates** en ISO 8601 UTC (`2026-03-14T09:30:00Z`).
+5. **Aucun prix inventé** : `prix` et `devise` (ISO 4217) sont absents tant que personne ne les a saisis.
+6. **Libellés** : texte simple, ou objet `{"fr": "…", "en": "…", "ar": "…"}`. Le français sert de repli.
+
+## 2. Enveloppe
+
+```json
+{
+  "format": "jard.inventaire",
+  "version": "1.0",
+  "source": { "app": "jard", "organisation": "org_demo" },
+  "genere_le": "2026-03-14T09:30:00Z",
+  "articles": [
+    {
+      "id": "art_01", "code": "A-001", "designation": { "fr": "Farine 25 kg", "ar": "دقيق 25 كغ" },
+      "categorie": "matieres", "unite": "sac", "suivi": "quantite",
+      "codes_barres": ["0000000000017"], "seuil_alerte": "4", "actif": true,
+      "maj_le": "2026-03-01T08:00:00Z"
+    }
+  ],
+  "emplacements": [
+    { "id": "emp_01", "code": "DEP", "nom": "Dépôt", "parent": null, "alias": ["Depot"], "actif": true }
+  ],
+  "mouvements": [
+    {
+      "id": "mvt_01", "date": "2026-03-10T10:00:00Z", "type": "entree", "article": "art_01",
+      "quantite": "10", "de": null, "vers": "emp_01", "motif": "Réception",
+      "par": "usr_demo", "origine": { "app": "boutika", "ref": "BL-12" }, "annule": null
+    }
+  ],
+  "comptages": [
+    {
+      "id": "cpt_01", "nom": "Inventaire de mars", "emplacement": "emp_01", "etat": "valide",
+      "ouvert_le": "2026-03-14T08:00:00Z", "cloture_le": "2026-03-14T09:00:00Z",
+      "lignes": [
+        { "article": "art_01", "theorique": "10", "compte": "9", "ecart": "-1",
+          "compte_par": "usr_demo", "mouvement_ajustement": "mvt_02" }
+      ]
+    }
+  ]
+}
+```
+
+L'exemple est abrégé : le mouvement `mvt_02` (l'ajustement issu du comptage) n'y figure pas.
+
+Chaque tableau est facultatif : une application peut n'envoyer que des mouvements.
+
+## 3. Objets
+
+### Article
+| Champ | Obligatoire | Description |
+|---|---|---|
+| `id` | oui | identifiant stable |
+| `code` | non | référence interne, unique dans l'organisation |
+| `designation` | oui | libellé |
+| `categorie` | non | code de catégorie |
+| `unite` | oui | `piece`, `kg`, `g`, `l`, `ml`, `m`, `sac`, `carton`… |
+| `suivi` | oui | `quantite` (stock compté) ou `unitaire` (un objet numéroté : matériel, outil) |
+| `serie` | non | numéro de série, pour le suivi unitaire |
+| `codes_barres` | non | liste (EAN, Code 128, QR) |
+| `seuil_alerte` | non | quantité sous laquelle alerter |
+| `prix`, `devise` | non | saisis par le client uniquement |
+| `actif` | oui | on désactive, on ne supprime pas |
+| `ext` | non | champs propres à une application : `{"horeca": {…}}` |
+
+### Emplacement
+`id`, `nom`, `actif` obligatoires ; `code`, `parent` (arborescence), `alias` (anciennes écritures reconnues à l'import). Une fusion désactive l'ancien emplacement, ajoute son nom aux alias et crée des mouvements `transfert`.
+
+### Mouvement
+| `type` | `de` | `vers` | `quantite` |
+|---|---|---|---|
+| `entree` | vide | requis | positive |
+| `sortie` | requis | vide | positive |
+| `transfert` | requis | requis | positive |
+| `ajustement` | un seul des deux | | positive |
+| `annulation` | `vers` d'origine | `de` d'origine | celle du mouvement annulé |
+
+`annulation` porte dans `annule` l'identifiant du mouvement visé. Un mouvement ne peut être annulé qu'une fois. Pour un article `unitaire`, la quantité vaut toujours `"1"`.
+
+### Comptage et écart
+`etat` : `ouvert`, `clos`, `valide`, `abandonne`. `ecart` = `compte` − `theorique`. La validation crée un mouvement `ajustement` par écart non nul. Une ligne non comptée a `compte: null` (« non trouvé » pour un article unitaire) et ne change pas le stock sans décision explicite.
+
+## 4. Calcul du stock
+
+Stock d'un article dans un emplacement = somme des quantités arrivées (`vers`) − somme des quantités parties (`de`). Une sortie qui rend le stock négatif est signalée ; le refus ou l'acceptation est un réglage de l'organisation.
+
+## 5. Versions
+
+- `1.x` : ajouts de champs facultatifs seulement. Un lecteur **ignore les champs inconnus** et les conserve s'il réécrit l'objet.
+- `2.0` : changement incompatible ; Jard continue d'accepter `1.x` pendant une période annoncée.
+- Un fichier d'une version majeure inconnue est refusé en entier.
+
+## 6. CSV et Excel
+
+Un fichier CSV (UTF-8 avec BOM, séparateur `;`) par objet : `articles`, `emplacements`, `mouvements`, `comptages` (une ligne par ligne comptée). Excel : un classeur, une feuille par objet. En-têtes = noms des champs JSON ; libellés en colonnes `designation_fr`, `designation_en`, `designation_ar`. Les cellules commençant par `=`, `+`, `-` ou `@` sont neutralisées à l'export (injection de formules), sauf les nombres.
+
+## 7. Échange entre applications (API signée)
+
+- `GET /api/v1/inventaire?depuis=<curseur>` : objets modifiés, paginés.
+- `POST /api/v1/inventaire` : envoi d'une enveloppe ; réponse objet par objet (`cree`, `deja_recu`, `refuse` + raison).
+- Signature : `HMAC-SHA256(clé, méthode + chemin avec paramètres + horodatage + empreinte du corps)` en en-tête, horodatage accepté à ±5 minutes, en-tête d'idempotence pour les écritures.
+- Une clé distincte par application et par organisation, révocable, jamais dans le dépôt.
+- Un mouvement reçu avec un `id` connu mais un contenu différent est refusé : l'historique ne se réécrit pas.

@@ -68,6 +68,7 @@ Chaque tableau est facultatif : une application peut n'envoyer que des mouvement
 | `unite` | oui | `piece`, `kg`, `g`, `l`, `ml`, `m`, `sac`, `carton`… |
 | `suivi` | oui | `quantite` (stock compté) ou `unitaire` (un objet numéroté : matériel, outil) |
 | `serie` | non | numéro de série, pour le suivi unitaire |
+| `pieces_par_unite` | non | conditionnement : nombre de pièces dans une `unite` (ex. `"24"` par carton) |
 | `codes_barres` | non | liste (EAN, Code 128, QR) |
 | `seuil_alerte` | non | quantité sous laquelle alerter |
 | `prix`, `devise` | non | saisis par le client uniquement |
@@ -86,14 +87,40 @@ Chaque tableau est facultatif : une application peut n'envoyer que des mouvement
 | `ajustement` | un seul des deux | | positive |
 | `annulation` | `vers` d'origine | `de` d'origine | celle du mouvement annulé |
 
+Champs du mouvement :
+
+| Champ | Obligatoire | Description |
+|---|---|---|
+| `id`, `date`, `type`, `article`, `quantite` | oui | `quantite` toujours positive : le sens vient de `de` et `vers` |
+| `de`, `vers` | selon le type | tableau ci-dessus |
+| `nature` | non | précision métier : `reception`, `expedition`, `retour`, `casse`, `inventaire`, `production`, `consommation` |
+| `motif`, `par` | non | texte libre ; identifiant de l'auteur |
+| `origine` | non | `{app, ref}` : document à l'origine (bon de livraison, réception) |
+| `annule` | pour `annulation` | identifiant du mouvement annulé |
+
 `annulation` porte dans `annule` l'identifiant du mouvement visé. Un mouvement ne peut être annulé qu'une fois. Pour un article `unitaire`, la quantité vaut toujours `"1"`.
 
 ### Comptage et écart
+Comptage : `id`, `emplacement`, `etat`, `ouvert_le`, `lignes` obligatoires ; `nom`, `cloture_le` facultatifs. Ligne : `article`, `theorique`, `compte` (ou `null`) obligatoires ; `ecart` recalculable ; `compte_par`, `mouvement_ajustement` facultatifs. Une application qui ne conserve que l'écart n'envoie **pas** de comptage : elle envoie le mouvement `ajustement` avec `nature: "inventaire"`. On n'invente jamais un `theorique` ou un `compte` après coup.
+
 `etat` : `ouvert`, `clos`, `valide`, `abandonne`. `ecart` = `compte` − `theorique`. La validation crée un mouvement `ajustement` par écart non nul. Une ligne non comptée a `compte: null` (« non trouvé » pour un article unitaire) et ne change pas le stock sans décision explicite.
 
 ## 4. Calcul du stock
 
 Stock d'un article dans un emplacement = somme des quantités arrivées (`vers`) − somme des quantités parties (`de`). Une sortie qui rend le stock négatif est signalée ; le refus ou l'acceptation est un réglage de l'organisation.
+
+### Correspondance pour une application à quantité signée
+
+| Mouvement de l'application | `type` | `nature` |
+|---|---|---|
+| réception (+) | `entree` | `reception` |
+| expédition (−) | `sortie` | `expedition` |
+| retour d'un client (+) | `entree` | `retour` |
+| retour au fournisseur (−) | `sortie` | `retour` |
+| casse (−) | `sortie` | `casse` |
+| écart d'inventaire (±) | `ajustement` | `inventaire` |
+
+`quantite` = valeur absolue ; positive : `vers` = emplacement ; négative : `de` = emplacement.
 
 ## 5. Versions
 

@@ -11,7 +11,7 @@ test('ressemblance : mêmes lieux écrits autrement oui, lieux numérotés diff�
   assert.equal(M.ressemblance('PISCINE 1 - BASE VIE', 'PISCINE 2 - BASE VIE'), 0);
   assert.equal(M.ressemblance('PUITS D\'EAU RNH 03', 'PUITS D\'EAU RNH 08'), 0);
   assert.equal(M.ressemblance('Parc transport AT', 'PARC  TRANSPORT  A.T.') >= 0.5, true);
-  assert.equal(M.ressemblance('AÉROPORT RNS', 'aeroport rns'), 1);
+  assert.equal(M.ressemblance('ENTREPÔT NORD', 'entrepot nord'), 1);
 });
 test('import : articles créés avec une ligne d\'historique chacun ; les écritures strictement identiques ne créent qu\'une position', () => {
   const e = M.appliquerImport(M.nouvelEtat(), BASE.concat([L('RR7', 'X', 'piscine 1 - base vie')]), {}, { mode: 'positions' }).etat;

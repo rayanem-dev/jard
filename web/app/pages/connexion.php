@@ -11,7 +11,7 @@ ob_start(); ?>
 <form method="post" action="./?p=connexion" class="carte">
   <?= champ_csrf() ?>
   <label><?= e(t('code_societe')) ?><input name="code" required maxlength="20" autocapitalize="characters" autocomplete="organization" value="<?= e(poste('code', 20)) ?>"></label>
-  <label><?= e(t('email')) ?><input name="email" type="email" required maxlength="150" autocomplete="username" dir="ltr" value="<?= e(poste('email')) ?>"></label>
+  <label><?= e(t('email')) ?><input name="email" inputmode="email" autocapitalize="none" required maxlength="150" autocomplete="username" dir="ltr" value="<?= e(poste('email')) ?>"></label>
   <label><?= e(t('mot_de_passe')) ?><input name="mdp" type="password" required autocomplete="current-password" dir="ltr"></label>
   <button><?= e(t('se_connecter')) ?></button>
 </form>

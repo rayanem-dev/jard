@@ -1,4 +1,5 @@
 (function () {
+  document.querySelectorAll('[data-imprimer]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
   var html = document.documentElement, serveur = html.lang, version = html.getAttribute('data-version');
   var url = new URL(location.href);
   function allerLangue(code) { url.searchParams.set('lang', code); location.replace(url.toString()); }

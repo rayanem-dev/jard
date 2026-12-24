@@ -2,6 +2,7 @@
 declare(strict_types=1);
 $u = exiger([...JARD_ROLES, 'editeur']);
 if ($post) {
+    if (est_demo($u)) { message(t('interdit_demo'), 'erreur'); aller('compte'); }
     $h = q('SELECT mot_de_passe FROM utilisateurs WHERE id = ?', [$u['id']])->fetchColumn();
     $nouveau = (string)($_POST['nouveau'] ?? '');
     if (!password_verify((string)($_POST['actuel'] ?? ''), (string)$h)) message(t('mdp_actuel_faux'), 'erreur');

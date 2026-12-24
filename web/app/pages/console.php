@@ -9,7 +9,7 @@ if ($post) {
         $nom = poste('societe');
         $email = mb_strtolower(poste('email'));
         $mdp = (string)($_POST['mdp'] ?? '');
-        if (!preg_match('/^[A-Z0-9]{3,20}$/', $code) || $code === 'ADMIN' || $nom === '' || poste('nom', 120) === '' || !email_valide($email)) message(t('champs_invalides'), 'erreur');
+        if (!preg_match('/^[A-Z0-9]{3,20}$/', $code) || $code === 'ADMIN' || $code === 'DEMO' || $nom === '' || poste('nom', 120) === '' || !email_valide($email)) message(t('champs_invalides'), 'erreur');
         elseif (!mdp_valide($mdp)) message(t('mdp_court', ['n' => JARD_MDP_MIN]), 'erreur');
         else {
             try {
@@ -43,7 +43,7 @@ if ($post) {
     aller('console');
 }
 
-$clients = rows('SELECT c.*, (SELECT COUNT(*) FROM utilisateurs u WHERE u.client_id = c.id AND u.actif = 1) AS comptes FROM clients c ORDER BY c.code');
+$clients = rows("SELECT c.*, (SELECT COUNT(*) FROM utilisateurs u WHERE u.client_id = c.id AND u.actif = 1) AS comptes FROM clients c WHERE c.code <> 'DEMO' ORDER BY c.code");
 ob_start(); ?>
 <?php if (!$clients): ?><p><?= e(t('aucun_client')) ?></p><?php endif; ?>
 <?php foreach ($clients as $c): ?>

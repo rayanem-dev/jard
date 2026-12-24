@@ -5,6 +5,12 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Console JawlaDev et échange entre applications.
+RewriteRule ^jawla-admin/v1/(ping|clients|evaluation|licence|sauvegardes|sauvegarde|restauration)/?$ jawla-admin.php [L]
+RewriteRule ^jawla-admin/v1/sauvegardes/S[0-9]{14}[a-f0-9]{8}/fichier/?$ jawla-admin.php [L]
+RewriteRule ^jawla-admin/v1/telechargement/[a-f0-9]{32}$ jawla-admin.php [L]
+RewriteRule ^api/v1/inventaire$ api.php [L]
+
 <IfModule mod_headers.c>
   # Toujours relire la page, le service worker, le manifeste et la version.
   <FilesMatch "^(index\.php|sw\.js|version\.json|manifest\.json)$">
@@ -25,7 +31,7 @@ Options -Indexes
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
   # Politique de contenu (CSP) : à adapter à l'application (scripts, images, API Apps Script) puis à tester avec le parcours complet.
   # Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 </IfModule>

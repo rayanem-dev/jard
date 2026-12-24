@@ -4,6 +4,7 @@ $u = exiger(['proprietaire']);
 $client = (int)$u['client_id'];
 
 if ($post) {
+    if (est_demo($u)) { message(t('interdit_demo'), 'erreur'); aller('utilisateurs'); }
     if (poste('action') === 'creer') {
         $err = creer_utilisateur($client, poste('nom', 120), poste('email'), poste('role', 20), (string)($_POST['mdp'] ?? ''));
         $err === '' ? message(t('enregistre')) : message(t($err, ['n' => JARD_MDP_MIN]), 'erreur');

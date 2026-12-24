@@ -30,7 +30,11 @@ function page(string $titre, string $contenu): void
       <a href="./?p=console"><?= e(t('clients')) ?></a>
     <?php else: ?>
       <a href="./?p=accueil"><?= e(t('accueil')) ?></a>
-      <?php if ($u['role'] === 'proprietaire'): ?><a href="./?p=utilisateurs"><?= e(t('utilisateurs')) ?></a><?php endif; ?>
+      <a href="./?p=articles"><?= e(t('articles')) ?></a>
+      <a href="./?p=emplacements"><?= e(t('emplacements')) ?></a>
+      <a href="./?p=campagnes"><?= e(t('campagnes')) ?></a>
+      <?php if (peut_gerer($u)): ?><a href="./?p=echanges"><?= e(t('echanges')) ?></a><?php endif; ?>
+      <?php if ($u['role'] === 'proprietaire'): ?><a href="./?p=utilisateurs"><?= e(t('utilisateurs')) ?></a> <a href="./?p=reglages"><?= e(t('reglages')) ?></a><?php endif; ?>
     <?php endif; ?>
     <a href="./?p=compte"><?= e(t('mon_compte')) ?></a>
     <form method="post" action="./?p=deconnexion"><?= champ_csrf() ?><button class="lien"><?= e(t('deconnexion')) ?></button></form>

@@ -116,7 +116,25 @@ function poste(string $k, int $max = 150): string
     return is_string($v) ? mb_substr(trim($v), 0, $max) : '';
 }
 
-function aller(string $p): never { header('Location: ./?p=' . rawurlencode($p)); exit; }
+function aller(string $p, array $q = []): never { header('Location: ./?' . http_build_query(['p' => $p] + $q)); exit; }
+function peut_gerer(array $u): bool { return in_array($u['role'], ['proprietaire', 'gestionnaire'], true); }
+function refuser(): never { http_response_code(403); page(t('refuse'), '<p>' . e(t('refuse_detail')) . '</p>'); exit; }
+function introuvable(): never { http_response_code(404); page(t('introuvable'), '<p><a href="./">' . e(t('accueil')) . '</a></p>'); exit; }
+
+/** Champs d'un article (création et modification). */
+function champs_article(?array $a): string
+{
+    $v = fn(string $k) => e((string)($a[$k] ?? ''));
+    $num = fn(string $k) => isset($a[$k]) ? e($k === 'prix_achat' ? $a[$k] : qte($a[$k])) : '';
+    $ch = fn(string $k, string $lib, string $attr = '', ?string $val = null) => '<label>' . e(t($lib)) . '<input name="' . $k . '" value="' . ($val ?? $v($k)) . '" ' . $attr . '></label>';
+    $h = $ch('designation', 'designation', 'required maxlength="200"') . $ch('code', 'code', 'maxlength="60"') . $ch('categorie', 'categorie', 'maxlength="80"');
+    $h .= '<label>' . e(t('unite')) . '<select name="unite">';
+    foreach (JARD_UNITES as $u) $h .= '<option value="' . $u . '"' . (($a['unite'] ?? 'piece') === $u ? ' selected' : '') . '>' . e(t('unite_' . $u)) . '</option>';
+    $h .= '</select></label><label>' . e(t('suivi')) . '<select name="suivi"><option value="quantite">' . e(t('suivi_quantite')) . '</option><option value="unitaire"' . (($a['suivi'] ?? '') === 'unitaire' ? ' selected' : '') . '>' . e(t('suivi_unitaire')) . '</option></select></label>';
+    return $h . $ch('code_barres', 'code_barres', 'maxlength="80" dir="ltr"') . $ch('serie', 'serie', 'maxlength="80"')
+        . $ch('pieces_par_unite', 'pieces_par_unite', 'inputmode="decimal"', $num('pieces_par_unite')) . $ch('seuil', 'seuil', 'inputmode="decimal"', $num('seuil'))
+        . $ch('prix_achat', 'prix_achat', 'inputmode="decimal"', $num('prix_achat')) . $ch('devise', 'devise', 'maxlength="3" dir="ltr"');
+}
 function message(string $texte, string $type = 'ok'): void { $_SESSION['message'] = [$texte, $type]; }
 
 function journal(string $evenement, string $detail = '', ?int $client = null, ?int $util = null): void
@@ -139,6 +157,7 @@ function connecter(string $code, string $email, string $mdp): string
     foreach ($cles as $k => $max) {
         if ((int)q('SELECT COUNT(*) FROM tentatives WHERE cle = ?', [$k])->fetchColumn() >= $max) return 'trop_essais';
     }
+    if ($code === 'DEMO') demo_preparer();
     $u = $code === 'ADMIN'
         ? row('SELECT * FROM utilisateurs WHERE client_id IS NULL AND email = ?', [$email])
         : row('SELECT u.*, c.statut, c.fin FROM utilisateurs u JOIN clients c ON c.id = u.client_id WHERE c.code = ? AND u.email = ?', [$code, $email]);
@@ -189,3 +208,11 @@ function place_libre(int $client): bool
 }
 
 require __DIR__ . '/layout.php';
+require __DIR__ . '/stock.php';
+require __DIR__ . '/tableur.php';
+require __DIR__ . '/format.php';
+require __DIR__ . '/campagne.php';
+require __DIR__ . '/securite.php';
+require __DIR__ . '/demo.php';
+
+function version_jard(): string { return (string)(json_decode((string)file_get_contents(__DIR__ . '/../version.json'), true)['version'] ?? ''); }

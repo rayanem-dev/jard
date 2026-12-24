@@ -1,0 +1,11 @@
+Subject: Jard: stock counts without paper or lost spreadsheets
+
+Hello,
+
+Jard is an inventory and stock application: items, locations, stock in and out, counting on your phone even offline, Excel import and export.
+
+Take a look: https://jard.jawladev.com/
+Ask for a free trial: https://jawladev.com/#jard/essai
+
+Kind regards,
+The Jard team — jard@jawladev.com

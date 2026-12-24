@@ -12,6 +12,7 @@ if ($post) {
             if (count($ids) < 2) throw new Refus('choisir_deux');
             fusionner($c, $ids, (int)poste('cible', 12) ?: $ids[0], $u['nom']);
         }
+        journal('emplacement_' . $action, propre(poste('nom') ?: implode(',', array_map('intval', is_array($_POST['ids'] ?? null) ? $_POST['ids'] : []))), $c, (int)$u['id']);
         message(t('enregistre'));
     } catch (Refus $r) { message(t($r->getMessage()), 'erreur'); }
     aller('emplacements');

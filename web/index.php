@@ -10,7 +10,7 @@ if ($post && $p !== 'saisie') verifier_csrf();   // saisie (JSON) vérifie son p
 if ($p === '') { $u = moi(); aller(!$u ? 'connexion' : ($u['role'] === 'editeur' ? 'console' : 'accueil')); }
 if ($p === 'deconnexion' && $post) { $_SESSION = []; session_regenerate_id(true); aller('connexion'); }
 
-if (!in_array($p, ['connexion', 'accueil', 'utilisateurs', 'compte', 'console', 'articles', 'article', 'emplacements', 'echanges', 'campagnes', 'campagne', 'saisie', 'photo', 'etiquettes', 'reglages', 'definir'], true)) {
+if (!in_array($p, ['connexion', 'accueil', 'utilisateurs', 'compte', 'console', 'articles', 'article', 'emplacements', 'echanges', 'campagnes', 'campagne', 'saisie', 'photo', 'etiquettes', 'reglages', 'definir', 'aide'], true)) {
     http_response_code(404);
     page(t('introuvable'), '<p><a href="./">' . e(t('accueil')) . '</a></p>');
     exit;

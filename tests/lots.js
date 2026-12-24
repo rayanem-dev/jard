@@ -57,6 +57,16 @@ const hex = (n) => crypto.randomBytes(n).toString('hex');
     if (o.nouveau) await p.fill('[name=nouveau]', o.nouveau);
     await p.click('button[value=mouvement]');
   };
+  // boutons flottants : jamais de superposition (règle du propriétaire)
+  const superposes = async (p) => {
+    await p.waitForSelector('.naim-racine'); await p.waitForSelector('.bdp-prefs');
+    return p.evaluate(() => {
+      const l = ['.naim-racine', '.bdp-prefs', '#installer button'].map((s) => [s, document.querySelector(s)]).filter(([, e]) => e && e.offsetWidth).map(([s, e]) => [s, e.getBoundingClientRect()]);
+      const o = [];
+      l.forEach(([a, r], i) => l.slice(i + 1).forEach(([b, q]) => { if (r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom) o.push(a + ' / ' + b); }));
+      return o;
+    });
+  };
   const stock = async (p) => (await p.locator('.kpis b').first().textContent()).trim();
 
   try {
@@ -248,7 +258,7 @@ const hex = (n) => crypto.randomBytes(n).toString('hex');
     await test('toutes les pages : 3 langues, 390 px sans débordement, aucune erreur PHP ni JavaScript', async () => {
       await demo.goto('?p=campagnes'); const k = await demo.locator('a.lien-carte').first().getAttribute('href');
       await demo.goto('?p=articles'); const art = await demo.locator('main td a').first().getAttribute('href');
-      const pages = ['?p=accueil', '?p=articles', art, '?p=emplacements', '?p=campagnes', k, k + '&o=suivi', k + '&o=rapport', k + '&o=exporter', '?p=echanges', '?p=reglages', '?p=etiquettes', 'compter.html#' + k.match(/id=(\d+)/)[1]];
+      const pages = ['?p=accueil', '?p=articles', art, '?p=emplacements', '?p=campagnes', k, k + '&o=suivi', k + '&o=rapport', k + '&o=exporter', '?p=echanges', '?p=reglages', '?p=etiquettes', '?p=aide', 'compter.html#' + k.match(/id=(\d+)/)[1]];
       for (const lg of ['fr', 'en', 'ar']) {
         await demo.context().addCookies([{ name: 'jard_lang', value: lg, url: BASE }]);
         await demo.evaluate((l) => localStorage.setItem('jard-lang', l), lg);
@@ -256,12 +266,23 @@ const hex = (n) => crypto.randomBytes(n).toString('hex');
           await demo.goto(u); await demo.waitForLoadState('networkidle');
           const c = await demo.content(); assert.doesNotMatch(c, /(Fatal error|Warning|Notice|Deprecated)<\/b>/, lg + ' ' + u);
           const large = await demo.evaluate(() => document.documentElement.scrollWidth); assert(large <= 390, `${lg} ${u} : ${large} px`);
+          if (!u.startsWith('compter')) assert.deepStrictEqual(await superposes(demo), [], `${lg} ${u}`);
           if (lg === 'ar') await photo(demo, 'ar-' + u.replace(/\W+/g, '_'));
         }
       }
       await demo.goto('?p=etiquettes'); assert(await demo.locator('[data-qr] img').count() >= 6);
       assert.deepStrictEqual(erreurs, []);
       assert.doesNotMatch(journal, /PHP (Fatal|Warning|Notice|Deprecated)|api : |jawla-admin : /);
+    });
+
+    await test('page publique : aide lisible sans connexion, aucun chevauchement, naim-kb.json à jour', async () => {
+      const v = await ouvrir({ viewport: { width: 390, height: 844 } });
+      for (const u of ['?p=connexion', '?p=aide']) { await v.goto(u); assert.deepStrictEqual(await superposes(v), []); }
+      assert.match(await texte(v), /Comment faire un inventaire/); await photo(v, 'aide-publique');
+      const kb = JSON.parse(fs.readFileSync('web/naim-kb.json', 'utf8'));
+      assert.strictEqual(kb.version, JSON.parse(fs.readFileSync('web/version.json', 'utf8')).version);
+      assert.strictEqual(JSON.parse(fs.readFileSync('web/nouveautes.json', 'utf8')).versions[0].version, kb.version);
+      for (const x of kb.passages) { assert(x.titre.length >= 3 && x.titre.length <= 120, x.id); assert(x.texte.length >= 40 && x.texte.length <= 1200, x.id + ' ' + x.langue + ' ' + x.texte.length); assert.match(x.id, /^[a-z0-9][a-z0-9._-]{1,79}$/); }
     });
 
     console.log(`${ok} contrôles réussis`);

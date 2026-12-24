@@ -1,0 +1,56 @@
+# Publication FTPS sur https://jard.jawladev.com/ à chaque push sur main (modèle : lib/hebergement).
+# Secrets : FTP_USERNAME, FTP_PASSWORD, DB_HOST, DB_NAME, DB_USER, DB_PASS, INSTALL_KEY, APP_KEY, BACKUP_KEY, JAWLA_ADMIN_KEY.
+# Variable : FTP_DIR (obligatoire, dossier web du sous-domaine). Aucune valeur n'est écrite dans le dépôt.
+name: Publier sur jard.jawladev.com (FTPS)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_DIR: ${{ vars.FTP_DIR }}
+      JAWLA_ADMIN_KEY: ${{ secrets.JAWLA_ADMIN_KEY }}
+      INSTALL_KEY: ${{ secrets.INSTALL_KEY }}
+    steps:
+      - name: Vérifier les réglages
+        run: |
+          [ -n "$FTP_DIR" ] || { echo "::error::La variable FTP_DIR est vide"; exit 1; }
+          [ -n "$INSTALL_KEY" ] || { echo "::error::Le secret INSTALL_KEY est vide"; exit 1; }
+      - uses: actions/checkout@v4
+      - name: Sauvegarde avant publication
+        if: env.JAWLA_ADMIN_KEY != ''
+        run: node tools/sauvegarde-avant.js https://jard.jawladev.com
+      - name: Écrire la configuration du serveur
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          APP_KEY: ${{ secrets.APP_KEY }}
+          BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+        run: |
+          php -r '$e = fn($k) => (string)getenv($k);
+          file_put_contents("web/app/config.php", "<?php\nreturn " . var_export([
+            "db_dsn" => "mysql:host=" . $e("DB_HOST") . ";dbname=" . $e("DB_NAME") . ";charset=utf8mb4",
+            "db_user" => $e("DB_USER"), "db_pass" => $e("DB_PASS"), "install_key" => $e("INSTALL_KEY"),
+            "app_key" => $e("APP_KEY"), "backup_key" => $e("BACKUP_KEY"), "jawla_admin_key" => $e("JAWLA_ADMIN_KEY"),
+            "app_url" => "https://jard.jawladev.com", "mail_from" => "jard@jawladev.com",
+          ], true) . ";\n");'
+      - name: Envoyer sur l'hébergement
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftps2.fi.cloudlogin.co
+          protocol: ftps
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_DIR }}
+      - name: Mettre le schéma à jour
+        run: curl -fsS --retry 3 --data-urlencode "key=$INSTALL_KEY" https://jard.jawladev.com/install.php

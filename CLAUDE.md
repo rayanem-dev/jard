@@ -12,3 +12,6 @@ Répondre et écrire les commits en français. Interface en français (source), 
 
 ## Première tâche (cadrage, sans lourd développement)
 Écris `docs/CAHIER-DES-CHARGES.md` (métiers, profils, écrans, modèle de données multisite, réutilisation de `lib`, API d'échange signée pour la console JawlaDev, Android TWA) et `docs/FORMAT-INVENTAIRE.md`. Puis envoie-moi un résumé court avec tes questions au propriétaire. Dès l'accord : socle, démo « Société Démo », contrat vitrine, plan Android.
+
+## Tenue du code
+Tests, livraison et version : voir `README.md`. Interface FR (source) / EN / AR, mêmes clés dans `web/app/lang/`.

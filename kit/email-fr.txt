@@ -1,0 +1,11 @@
+Objet : Jard : votre inventaire sans cahier ni tableur perdu
+
+Bonjour,
+
+Jard est une application d’inventaire et de stock : articles, emplacements, entrées et sorties, comptage au téléphone même sans réseau, import et export Excel.
+
+Découvrez-la : https://jard.jawladev.com/
+Demandez un essai gratuit : https://jawladev.com/#jard/essai
+
+Bien cordialement,
+L’équipe Jard — jard@jawladev.com

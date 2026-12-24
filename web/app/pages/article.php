@@ -8,7 +8,7 @@ if (!$a) introuvable();
 if ($post) {
     $action = poste('action', 20);
     try {
-        if ($action === 'modifier' && $gere) { article_enregistrer($c, $_POST + ['actif' => ''], $id); message(t('enregistre')); }
+        if ($action === 'modifier' && $gere) { article_enregistrer($c, $_POST + ['actif' => ''], $id); journal('article_modifie', json_encode($a, JSON_UNESCAPED_UNICODE), $c, (int)$u['id']); message(t('enregistre')); }
         elseif ($action === 'mouvement' && $saisit) {
             $type = poste('type', 20); $de = (int)poste('de', 12); $vers = (int)poste('vers', 12);
             if ($type === 'ajustement' && !$gere) refuser();

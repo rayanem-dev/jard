@@ -233,4 +233,6 @@ return [
     'quantite_unitaire' => 'المادة الفردية كميتها 1.',
     'stock_insuffisant' => 'المخزون غير كافٍ.',
     'sauvegarde_refusee' => 'رُفض الحفظ أو الاسترجاع.',
+    'aide' => 'المساعدة',
+    'derniers_mouvements' => 'آخر الحركات',
 ];

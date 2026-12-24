@@ -1,2 +1,4 @@
 web/app/config.php
 web/app/data/
+*.keystore
+*.jks

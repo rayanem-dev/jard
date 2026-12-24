@@ -1,0 +1,319 @@
+{
+    "schema": 1,
+    "appli": "jard",
+    "version": "2026.12.24.2",
+    "passages": [
+        {
+            "id": "presentation",
+            "langue": "fr",
+            "titre": "À quoi sert Jard ?",
+            "texte": "Jard suit vos articles et vos stocks : où se trouve chaque article, en quelle quantité, et qui a fait chaque mouvement. Il sert à tout métier : commerce, atelier, dépôt, cuisine, club ou salon.",
+            "url": "?p=aide&lang=fr#presentation",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "presentation",
+            "langue": "en",
+            "titre": "What is Jard for?",
+            "texte": "Jard keeps track of your items and stock: where each item is, how many there are, and who recorded each movement. It suits any trade: shop, workshop, warehouse, kitchen, club or salon.",
+            "url": "?p=aide&lang=en#presentation",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "presentation",
+            "langue": "ar",
+            "titre": "ما فائدة جرد؟",
+            "texte": "يتابع جرد موادكم ومخزونكم: أين توجد كل مادة وبأي كمية ومن سجّل كل حركة. يصلح لكل نشاط: المحلات والورشات والمستودعات والمطابخ والنوادي والصالونات.",
+            "url": "?p=aide&lang=ar#presentation",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "article-creer",
+            "langue": "fr",
+            "titre": "Comment ajouter un article ?",
+            "texte": "Ouvrez Articles, puis Nouvel article. Saisissez au moins la désignation. Le code, la catégorie, l’unité, le code-barres et le seuil d’alerte sont facultatifs. Le propriétaire et le gestionnaire peuvent ajouter des articles.",
+            "url": "?p=aide&lang=fr#article-creer",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "article-creer",
+            "langue": "en",
+            "titre": "How do I add an item?",
+            "texte": "Open Items, then New item. Enter at least the name. Code, category, unit, barcode and alert level are optional. The owner and the manager can add items.",
+            "url": "?p=aide&lang=en#article-creer",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "article-creer",
+            "langue": "ar",
+            "titre": "كيف أضيف مادة؟",
+            "texte": "افتحوا المواد ثم مادة جديدة وأدخلوا التسمية على الأقل. الرمز والصنف والوحدة والباركود وحد التنبيه اختيارية. يمكن للمالك والمسيّر إضافة المواد.",
+            "url": "?p=aide&lang=ar#article-creer",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "mouvement",
+            "langue": "fr",
+            "titre": "Comment enregistrer une entrée ou une sortie ?",
+            "texte": "Ouvrez l’article, choisissez Entrée, Sortie ou Transfert, indiquez la quantité et l’emplacement de départ ou d’arrivée, puis enregistrez. L’historique garde la date et l’auteur de chaque mouvement.",
+            "url": "?p=aide&lang=fr#mouvement",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "mouvement",
+            "langue": "en",
+            "titre": "How do I record stock in or out?",
+            "texte": "Open the item, choose Stock in, Stock out or Transfer, enter the quantity and the source or destination location, then save. The history keeps the date and author of every movement.",
+            "url": "?p=aide&lang=en#mouvement",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "mouvement",
+            "langue": "ar",
+            "titre": "كيف أسجل دخولًا أو خروجًا؟",
+            "texte": "افتحوا المادة واختاروا دخول أو خروج أو تحويل ثم أدخلوا الكمية وموقع الانطلاق أو الوصول واحفظوا. يحتفظ السجل بتاريخ كل حركة وصاحبها.",
+            "url": "?p=aide&lang=ar#mouvement",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "corriger",
+            "langue": "fr",
+            "titre": "Comment corriger une erreur ?",
+            "texte": "Rien n’est effacé dans Jard. Sur la fiche de l’article, le propriétaire ou le gestionnaire choisit Annuler ce mouvement : un mouvement inverse est ajouté et les deux restent visibles dans l’historique.",
+            "url": "?p=aide&lang=fr#corriger",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "corriger",
+            "langue": "en",
+            "titre": "How do I fix a mistake?",
+            "texte": "Nothing is erased in Jard. On the item page, the owner or manager chooses Reverse this movement: an opposite movement is added and both remain visible in the history.",
+            "url": "?p=aide&lang=en#corriger",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "corriger",
+            "langue": "ar",
+            "titre": "كيف أصحح خطأ؟",
+            "texte": "لا يُمحى أي شيء في جرد. في بطاقة المادة يختار المالك أو المسيّر إلغاء هذه الحركة فتُضاف حركة معاكسة وتبقى الحركتان ظاهرتين في السجل.",
+            "url": "?p=aide&lang=ar#corriger",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "emplacements",
+            "langue": "fr",
+            "titre": "Deux emplacements écrits différemment : que faire ?",
+            "texte": "Jard propose les emplacements dont le nom se ressemble. Choisissez le nom à garder puis Fusionner : le stock est transféré et l’ancienne écriture est retenue, pour la reconnaître aux prochains imports.",
+            "url": "?p=aide&lang=fr#emplacements",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "emplacements",
+            "langue": "en",
+            "titre": "Two locations spelled differently: what now?",
+            "texte": "Jard suggests locations with similar names. Choose the name to keep, then Merge: the stock is moved and the old spelling is remembered so it is recognised in later imports.",
+            "url": "?p=aide&lang=en#emplacements",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "emplacements",
+            "langue": "ar",
+            "titre": "موقعان بكتابتين مختلفتين: ما العمل؟",
+            "texte": "يقترح جرد المواقع المتشابهة الأسماء. اختاروا الاسم المحتفظ به ثم دمج: يُحوَّل المخزون وتُحفظ الكتابة القديمة للتعرف عليها في الاستيرادات القادمة.",
+            "url": "?p=aide&lang=ar#emplacements",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "inventaire",
+            "langue": "fr",
+            "titre": "Comment faire un inventaire ?",
+            "texte": "Ouvrez Inventaires et créez-en un. Sur le téléphone, touchez Compter, choisissez un article, indiquez où il se trouve et la quantité, avec une photo si vous voulez. Le suivi montre ce qui reste à compter.",
+            "url": "?p=aide&lang=fr#inventaire",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "inventaire",
+            "langue": "en",
+            "titre": "How do I run a stock count?",
+            "texte": "Open Stock counts and create one. On your phone tap Count, pick an item, say where it is and how many, with a photo if you like. Progress shows what remains to be counted.",
+            "url": "?p=aide&lang=en#inventaire",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "inventaire",
+            "langue": "ar",
+            "titre": "كيف أقوم بالجرد؟",
+            "texte": "افتحوا عمليات الجرد وأنشئوا عملية. على الهاتف المسوا العدّ واختاروا المادة وحددوا موقعها وكميتها مع صورة إن شئتم. تبيّن المتابعة ما بقي دون عدّ.",
+            "url": "?p=aide&lang=ar#inventaire",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "hors-ligne",
+            "langue": "fr",
+            "titre": "Peut-on compter sans réseau ?",
+            "texte": "Oui. Ouvrez la page de comptage une première fois avec du réseau, puis comptez où vous voulez. Les saisies attendent sur le téléphone et partent au retour du réseau, sans être comptées deux fois.",
+            "url": "?p=aide&lang=fr#hors-ligne",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "hors-ligne",
+            "langue": "en",
+            "titre": "Can I count without a network?",
+            "texte": "Yes. Open the counting page once while online, then count anywhere. Entries wait on the phone and are sent when the network returns, without being counted twice.",
+            "url": "?p=aide&lang=en#hors-ligne",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "hors-ligne",
+            "langue": "ar",
+            "titre": "هل يمكن العدّ دون شبكة؟",
+            "texte": "نعم. افتحوا صفحة العدّ مرة واحدة مع وجود الشبكة ثم عدّوا أينما شئتم. تبقى الإدخالات في الهاتف وتُرسل عند عودة الشبكة دون أن تُحسب مرتين.",
+            "url": "?p=aide&lang=ar#hors-ligne",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "cloturer",
+            "langue": "fr",
+            "titre": "Que se passe-t-il à la clôture d’un inventaire ?",
+            "texte": "La clôture ajoute un ajustement pour chaque écart constaté. Les lignes non comptées ne changent pas, sauf si vous cochez leur mise à zéro. Le rapport imprimable et le fichier Excel restent disponibles.",
+            "url": "?p=aide&lang=fr#cloturer",
+            "audience": "responsable"
+        },
+        {
+            "id": "cloturer",
+            "langue": "en",
+            "titre": "What happens when a count is closed?",
+            "texte": "Closing adds an adjustment for each difference found. Uncounted lines do not change unless you choose to set them to zero. The printable report and the Excel file remain available.",
+            "url": "?p=aide&lang=en#cloturer",
+            "audience": "responsable"
+        },
+        {
+            "id": "cloturer",
+            "langue": "ar",
+            "titre": "ماذا يحدث عند إقفال الجرد؟",
+            "texte": "يضيف الإقفال تسوية لكل فارق مسجل. لا تتغير السطور غير المعدودة إلا إذا اخترتم تصفيرها. يبقى التقرير القابل للطباعة وملف Excel متاحين.",
+            "url": "?p=aide&lang=ar#cloturer",
+            "audience": "responsable"
+        },
+        {
+            "id": "import",
+            "langue": "fr",
+            "titre": "Comment importer mon fichier Excel ?",
+            "texte": "Dans Import / export, envoyez un fichier Excel ou CSV avec une ligne d’en-têtes : désignation ou code, emplacement, quantité. Un aperçu s’affiche et vous confirmez les emplacements proches avant toute modification.",
+            "url": "?p=aide&lang=fr#import",
+            "audience": "responsable"
+        },
+        {
+            "id": "import",
+            "langue": "en",
+            "titre": "How do I import my Excel file?",
+            "texte": "In Import / export, upload an Excel or CSV file with a header row: name or code, location, quantity. A preview is shown and you confirm similar locations before anything changes.",
+            "url": "?p=aide&lang=en#import",
+            "audience": "responsable"
+        },
+        {
+            "id": "import",
+            "langue": "ar",
+            "titre": "كيف أستورد ملف Excel؟",
+            "texte": "في استيراد / تصدير أرسلوا ملف Excel أو CSV بسطر عناوين: التسمية أو الرمز ثم الموقع والكمية. تظهر معاينة وتؤكدون المواقع المتشابهة قبل أي تغيير.",
+            "url": "?p=aide&lang=ar#import",
+            "audience": "responsable"
+        },
+        {
+            "id": "etiquettes",
+            "langue": "fr",
+            "titre": "Comment imprimer des étiquettes QR ?",
+            "texte": "Sur la fiche d’un article, choisissez Imprimer l’étiquette QR puis Imprimer. Sur la page de comptage, le bouton Scanner lit les étiquettes avec l’appareil photo quand votre navigateur le permet.",
+            "url": "?p=aide&lang=fr#etiquettes",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "etiquettes",
+            "langue": "en",
+            "titre": "How do I print QR labels?",
+            "texte": "On an item page choose Print the QR label, then Print. On the counting page the Scan button reads labels with the camera when your browser supports it.",
+            "url": "?p=aide&lang=en#etiquettes",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "etiquettes",
+            "langue": "ar",
+            "titre": "كيف أطبع ملصقات QR؟",
+            "texte": "في بطاقة المادة اختاروا طباعة ملصق QR ثم طباعة. في صفحة العدّ يقرأ زر المسح الملصقات بالكاميرا إذا كان المتصفح يدعم ذلك.",
+            "url": "?p=aide&lang=ar#etiquettes",
+            "audience": "utilisateur"
+        },
+        {
+            "id": "profils",
+            "langue": "fr",
+            "titre": "Quels sont les profils d’utilisateur ?",
+            "texte": "Le propriétaire gère les comptes et les réglages. Le gestionnaire gère les articles, les inventaires et les imports. Le magasinier enregistre les mouvements et compte. Le lecteur consulte seulement.",
+            "url": "?p=aide&lang=fr#profils",
+            "audience": "responsable"
+        },
+        {
+            "id": "profils",
+            "langue": "en",
+            "titre": "What are the user roles?",
+            "texte": "The owner manages accounts and settings. The manager handles items, counts and imports. The stock keeper records movements and counts. The viewer only reads.",
+            "url": "?p=aide&lang=en#profils",
+            "audience": "responsable"
+        },
+        {
+            "id": "profils",
+            "langue": "ar",
+            "titre": "ما هي صلاحيات المستخدمين؟",
+            "texte": "المالك يدير الحسابات والإعدادات. المسيّر يدير المواد والجرد والاستيراد. أمين المخزن يسجل الحركات ويعدّ. القارئ يطّلع فقط.",
+            "url": "?p=aide&lang=ar#profils",
+            "audience": "responsable"
+        },
+        {
+            "id": "sauvegardes",
+            "langue": "fr",
+            "titre": "Comment sauvegarder et restaurer mes données ?",
+            "texte": "Dans Réglages, choisissez Sauvegarder maintenant. Pour restaurer, ouvrez une sauvegarde et retapez le code de votre société : une copie de l’état actuel est gardée avant la restauration.",
+            "url": "?p=aide&lang=fr#sauvegardes",
+            "audience": "responsable"
+        },
+        {
+            "id": "sauvegardes",
+            "langue": "en",
+            "titre": "How do I back up and restore my data?",
+            "texte": "In Settings choose Back up now. To restore, open a backup and type your company code again: a copy of the current state is kept before restoring.",
+            "url": "?p=aide&lang=en#sauvegardes",
+            "audience": "responsable"
+        },
+        {
+            "id": "sauvegardes",
+            "langue": "ar",
+            "titre": "كيف أحفظ بياناتي وأسترجعها؟",
+            "texte": "في الإعدادات اختاروا احفظ نسخة الآن. للاسترجاع افتحوا نسخة وأعيدوا كتابة رمز شركتكم: تُحفظ نسخة من الحالة الحالية قبل الاسترجاع.",
+            "url": "?p=aide&lang=ar#sauvegardes",
+            "audience": "responsable"
+        },
+        {
+            "id": "echange",
+            "langue": "fr",
+            "titre": "Comment relier Jard à une autre application ?",
+            "texte": "Dans Réglages, créez une clé d’échange au nom de l’application. L’identifiant et le secret s’affichent une seule fois : saisissez-les dans l’autre application. Vous pouvez révoquer la clé à tout moment.",
+            "url": "?p=aide&lang=fr#echange",
+            "audience": "responsable"
+        },
+        {
+            "id": "echange",
+            "langue": "en",
+            "titre": "How do I connect Jard to another application?",
+            "texte": "In Settings create an exchange key named after the application. The identifier and secret are shown only once: enter them in the other application. You can revoke the key at any time.",
+            "url": "?p=aide&lang=en#echange",
+            "audience": "responsable"
+        },
+        {
+            "id": "echange",
+            "langue": "ar",
+            "titre": "كيف أربط جرد بتطبيق آخر؟",
+            "texte": "في الإعدادات أنشئوا مفتاح تبادل باسم التطبيق. يظهر المعرّف والسر مرة واحدة: أدخلوهما في التطبيق الآخر. يمكنكم إبطال المفتاح في أي وقت.",
+            "url": "?p=aide&lang=ar#echange",
+            "audience": "responsable"
+        }
+    ]
+}

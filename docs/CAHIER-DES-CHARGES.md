@@ -108,3 +108,16 @@ Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe T
 4. Lots et péremption hors v1 ; champs réservés dans le format.
 5. Première application branchée : Sila, puis Tamwin (ex-Horeca).
 6. Offres et limites non fixées : limites configurables, sans valeur par défaut.
+
+## 13. État de réalisation (24/12, version 2026.12.24.2)
+
+Fait et vérifié par les tests : lots 1 à 4, étiquettes QR, API d'échange, console, sauvegardes, démo, aide et `naim-kb.json`, thème de saison, kit (`kit/`).
+
+Écrit mais non exécuté (demande les réglages du propriétaire) : publication FTPS, application Android.
+
+Écarts avec ce cahier, à faire plus tard :
+- catégories en texte libre (pas d'écran dédié) et pas de réglage par métier ;
+- scan sur la page de comptage seulement (pas pour saisir un mouvement), et seulement dans les navigateurs qui le proposent ;
+- import : colonnes reconnues par leur nom, sans association manuelle ;
+- moteur en PHP seulement (pas de module JavaScript) ; brique `lib` « inventaire » non proposée ;
+- valeur totale du stock et lots / péremption : hors v1 (§ 12).

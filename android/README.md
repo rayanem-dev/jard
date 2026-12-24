@@ -1,0 +1,9 @@
+# Application Android (TWA)
+
+Compilation manuelle : Actions → « Android (paquet signé Jard) ». Rien n'est envoyé au Play Store.
+
+À faire par le propriétaire (aucune clé dans le dépôt ni dans une conversation) :
+1. Créer la clé : `keytool -genkeypair -v -keystore jard-android.keystore -alias jard -keyalg RSA -keysize 2048 -validity 10000`, et la conserver hors du dépôt.
+2. Secrets GitHub : `ANDROID_KEYSTORE_B64` (le fichier en base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+3. Relever l'empreinte SHA-256 (`keytool -list -v`), et celle de Play App Signing si l'application va sur le Play Store.
+4. Publier `web/.well-known/assetlinks.json` avec ces empreintes (modèle : `assetlinks.modele.json`).

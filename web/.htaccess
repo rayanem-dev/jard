@@ -13,7 +13,7 @@ RewriteRule ^api/v1/inventaire$ api.php [L]
 
 <IfModule mod_headers.c>
   # Toujours relire la page, le service worker, le manifeste et la version.
-  <FilesMatch "^(index\.php|sw\.js|version\.json|manifest\.json)$">
+  <FilesMatch "^(index\.php|sw\.js|version\.json|manifest\.json|naim-kb\.json|nouveautes\.json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # La vitrine https://jawladev.com lit la version (et l'icône) de l'application : cette seule origine est autorisée.

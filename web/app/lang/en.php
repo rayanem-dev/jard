@@ -233,4 +233,6 @@ return [
     'quantite_unitaire' => 'A unique item has a quantity of 1.',
     'stock_insuffisant' => 'Not enough stock.',
     'sauvegarde_refusee' => 'Backup or restore refused.',
+    'aide' => 'Help',
+    'derniers_mouvements' => 'Latest movements',
 ];

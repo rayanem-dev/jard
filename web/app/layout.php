@@ -19,6 +19,7 @@ function page(string $titre, string $contenu): void
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="themedynamique.css">
 </head>
 <body>
 <header class="barre">
@@ -33,9 +34,10 @@ function page(string $titre, string $contenu): void
       <a href="./?p=articles"><?= e(t('articles')) ?></a>
       <a href="./?p=emplacements"><?= e(t('emplacements')) ?></a>
       <a href="./?p=campagnes"><?= e(t('campagnes')) ?></a>
-      <?php if (peut_gerer($u)): ?><a href="./?p=echanges"><?= e(t('echanges')) ?></a><?php endif; ?>
+      <a href="./?p=echanges"><?= e(t('echanges')) ?></a>
       <?php if ($u['role'] === 'proprietaire'): ?><a href="./?p=utilisateurs"><?= e(t('utilisateurs')) ?></a> <a href="./?p=reglages"><?= e(t('reglages')) ?></a><?php endif; ?>
     <?php endif; ?>
+    <a href="./?p=aide"><?= e(t('aide')) ?></a>
     <a href="./?p=compte"><?= e(t('mon_compte')) ?></a>
     <form method="post" action="./?p=deconnexion"><?= champ_csrf() ?><button class="lien"><?= e(t('deconnexion')) ?></button></form>
   </nav>
@@ -46,9 +48,12 @@ function page(string $titre, string $contenu): void
   <h1><?= e($titre) ?></h1>
   <?php if ($m): ?><p class="message <?= e($m[1]) ?>" role="status"><?= e($m[0]) ?></p><?php endif; ?>
   <?= $contenu ?>
+  <?php if (!$u): ?><p class="noprint"><a href="./?p=aide"><?= e(t('aide')) ?></a></p><?php endif; ?>
 </main>
 <script src="basdepage.js"></script>
 <script src="boutoninstaller.js"></script>
+<script src="naim.js"></script>
+<script src="themedynamique.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

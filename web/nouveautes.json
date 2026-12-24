@@ -1,4 +1,36 @@
-{"versions":[{"version":"2026.12.24.1","date":"2026-12-24",
-"fr":["Connexion par société, profils et interface en français, anglais et arabe."],
-"en":["Company sign-in, user roles and an interface in French, English and Arabic."],
-"ar":["تسجيل الدخول حسب الشركة، وأدوار المستخدمين، وواجهة بالفرنسية والإنجليزية والعربية."]}]}
+{
+ "versions": [
+  {
+   "version": "2026.12.24.2",
+   "date": "2026-12-24",
+   "fr": [
+    "Articles, emplacements et mouvements de stock.",
+    "Inventaire sur téléphone, même sans réseau, avec photos, écarts et rapport.",
+    "Import et export Excel, étiquettes QR, sauvegardes et aide."
+   ],
+   "en": [
+    "Items, locations and stock movements.",
+    "Stock counts on the phone, even offline, with photos, differences and a report.",
+    "Excel import and export, QR labels, backups and help."
+   ],
+   "ar": [
+    "المواد والمواقع وحركات المخزون.",
+    "الجرد بالهاتف حتى دون شبكة مع الصور والفوارق والتقرير.",
+    "استيراد وتصدير Excel وملصقات QR والنسخ الاحتياطية والمساعدة."
+   ]
+  },
+  {
+   "version": "2026.12.24.1",
+   "date": "2026-12-24",
+   "fr": [
+    "Connexion par société, profils et interface en français, anglais et arabe."
+   ],
+   "en": [
+    "Company sign-in, user roles and an interface in French, English and Arabic."
+   ],
+   "ar": [
+    "تسجيل الدخول حسب الشركة، وأدوار المستخدمين، وواجهة بالفرنسية والإنجليزية والعربية."
+   ]
+  }
+ ]
+}

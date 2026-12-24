@@ -133,7 +133,7 @@ function campagne_stats(int $c, int $id, array $lignes, ?string $jour = null): a
 /* ---------- Photos (hors du web : web/app/data, refusé par .htaccess) ---------- */
 function dossier_donnees(): string
 {
-    $d = config()['data_dir'] ?? __DIR__ . '/data';
+    $d = (string)(config()['data_dir'] ?? '') ?: __DIR__ . '/data';
     if (!is_dir($d)) @mkdir($d, 0700, true);
     return $d;
 }

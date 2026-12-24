@@ -22,3 +22,7 @@
   });
   BoutonInstaller.monter({ cible: '#installer', icone: 'icon-192.png', langue: serveur, serviceWorker: 'sw.js' });
 })();
+
+// Assistant d'aide (bas à gauche ; le bas de droite est à basdepage) et décor des fêtes.
+if (window.Naim) window.Naim.monter({ app: 'jard', nomApp: 'Jard' });
+if (window.ThemeDynamique) window.ThemeDynamique.monter({ mode: document.querySelector('.barre nav') ? 'travail' : 'accueil', entete: '.barre' });

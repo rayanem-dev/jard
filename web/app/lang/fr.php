@@ -233,4 +233,6 @@ return [
     'quantite_unitaire' => 'Un article unitaire se compte 1 par 1.',
     'stock_insuffisant' => 'Stock insuffisant.',
     'sauvegarde_refusee' => 'Sauvegarde ou restauration refusée.',
+    'aide' => 'Aide',
+    'derniers_mouvements' => 'Derniers mouvements',
 ];

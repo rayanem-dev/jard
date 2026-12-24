@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /* Import (avec aperçu avant application) et export CSV / Excel / JSON. */
 require_once __DIR__ . '/../import.php';
-$u = exiger(['proprietaire', 'gestionnaire']); $c = (int)$u['client_id'];
+$u = exiger(JARD_ROLES); $c = (int)$u['client_id']; $gere = peut_gerer($u);
 
 if (($_GET['export'] ?? null) !== null) {
     $f = $_GET['export'];
@@ -15,6 +15,7 @@ if (($_GET['export'] ?? null) !== null) {
 
 $apercu = null;
 if ($post) {
+    if (!$gere) refuser();   // le lecteur et le magasinier exportent seulement
     $action = poste('action', 20);
     try {
         if ($action === 'analyser' || $action === 'json') {
@@ -43,7 +44,7 @@ if ($post) {
 }
 $apercu = ($_SESSION['import']['client'] ?? null) === $c ? $_SESSION['import'] : null;
 ob_start(); ?>
-<?php if ($apercu): $a = import_apercu($c, $apercu); ?>
+<?php if (!$gere): elseif ($apercu): $a = import_apercu($c, $apercu); ?>
 <form method="post" action="./?p=echanges" class="carte"><?= champ_csrf() ?><h2><?= e(t('verifier_appliquer')) ?></h2>
   <p><?= e(t('apercu_import', $a['chiffres'])) ?></p>
   <p class="discret"><?= e(t('colonnes_reconnues')) ?> : <?= e(implode(', ', array_keys($apercu['colonnes']))) ?></p>

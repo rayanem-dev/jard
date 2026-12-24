@@ -157,7 +157,7 @@ const test = async (nom, f) => { await f(); ok++; console.log('ok', nom); };
       const x = await ouvrir({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
       const controle = async (nom) => {
         const r = await x.evaluate(() => {
-          const fixes = [...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'sticky') && e.getBoundingClientRect().width > 0; }).map((e) => e.getBoundingClientRect());
+          const fixes = [...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'sticky') && s.pointerEvents !== 'none' && e.getBoundingClientRect().width > 0; }).map((e) => e.getBoundingClientRect());
           let n = 0;
           for (let i = 0; i < fixes.length; i++) for (let j = i + 1; j < fixes.length; j++) { const p = fixes[i], q = fixes[j]; if (p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom) n++; }
           return { n, large: document.documentElement.scrollWidth - innerWidth };

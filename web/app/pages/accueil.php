@@ -12,6 +12,8 @@ $alertes = rows('SELECT a.id, a.designation, a.seuil, COALESCE(SUM(IF(m.vers_id 
   <div><span><?= e(t('campagnes_ouvertes')) ?></span><b><?= $n("SELECT COUNT(*) FROM campagnes WHERE client_id = ? AND etat = 'ouverte'") ?></b></div>
 </div>
 <?php if ($alertes): ?><div class="carte"><h2><?= e(t('alertes_seuil')) ?></h2><?php foreach ($alertes as $a): ?><p><a href="./?p=article&amp;id=<?= (int)$a['id'] ?>"><?= e($a['designation']) ?></a> : <span class="bas"><bdi><?= e(qte($a['stock'])) ?></bdi></span></p><?php endforeach; ?></div><?php endif; ?>
+<?php $derniers = rows('SELECT m.date, m.type, m.quantite, m.par, a.id, a.designation FROM mouvements m JOIN articles a ON a.id = m.article_id WHERE m.client_id = ? ORDER BY m.id DESC LIMIT 8', [$c]);
+if ($derniers): ?><div class="carte"><h2><?= e(t('derniers_mouvements')) ?></h2><?php foreach ($derniers as $m): ?><p><bdi><?= e(substr($m['date'], 0, 16)) ?></bdi> · <?= e(t('type_' . $m['type'])) ?> <bdi><?= e(qte($m['quantite'])) ?></bdi> · <a href="./?p=article&amp;id=<?= (int)$m['id'] ?>"><?= e($m['designation']) ?></a> · <?= e($m['par']) ?></p><?php endforeach; ?></div><?php endif; ?>
 <p class="discret"><?= e($u['societe']) ?> · <?= e(t('votre_profil')) ?> : <?= e(t('role_' . $u['role'])) ?></p>
 <?php
 page(t('accueil'), (string)ob_get_clean());

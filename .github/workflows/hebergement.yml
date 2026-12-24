@@ -1,10 +1,8 @@
-# Publication FTPS sur https://jard.jawladev.com/ à chaque push sur main (modèle : lib/hebergement).
+# Publication FTPS sur https://jard.jawladev.com/ lancement MANUEL depuis Actions (modèle : lib/hebergement).
 # Secrets : FTP_USERNAME, FTP_PASSWORD, DB_HOST, DB_NAME, DB_USER, DB_PASS, INSTALL_KEY, APP_KEY, BACKUP_KEY, JAWLA_ADMIN_KEY.
 # Variable : FTP_DIR (obligatoire, dossier web du sous-domaine). Aucune valeur n'est écrite dans le dépôt.
 name: Publier sur jard.jawladev.com (FTPS)
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,29 @@
+:root { --fond: #f4f6f8; --carte: #fff; --texte: #1d2733; --discret: #5d6976; --ligne: #d9dfe5; --accent: #16598D; --sur-accent: #fff; }
+:root[data-theme="dark"] { --fond: #0c1a28; --carte: #13283b; --texte: #e8eef3; --discret: #9db0c2; --ligne: #27415a; --accent: #2fb5b4; --sur-accent: #06222a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; line-height: 1.5; }
+a { color: var(--accent); }
+.barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: var(--carte); border-bottom: 1px solid var(--ligne); }
+.marque { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--texte); }
+.marque img { border-radius: 8px; }
+.espace { padding: 2px 10px; border-radius: 12px; border: 1px solid var(--accent); font-size: .8rem; }
+.espace.editeur { border-color: #7c4dcc; background: #7c4dcc; color: #fff; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+nav form { margin: 0; }
+#installer { margin-inline-start: auto; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.1rem; margin-top: 28px; }
+.carte { display: flex; flex-direction: column; gap: 12px; padding: 16px; margin-bottom: 12px; background: var(--carte); border: 1px solid var(--ligne); border-radius: 12px; }
+.carte p { margin: 0; }
+main label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+main input, main select { font: inherit; padding: 9px 10px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--fond); color: var(--texte); width: 100%; }
+main button, nav button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--sur-accent); cursor: pointer; }
+main button.lien, nav button.lien { padding: 0; background: none; color: var(--accent); text-decoration: underline; }
+.message { padding: 10px 12px; border-radius: 8px; border: 1px solid #2e8b57; }
+.message.erreur { border-color: #c0392b; }
+.discret { color: var(--discret); font-size: .9rem; }
+.tableau { overflow-x: auto; background: var(--carte); border: 1px solid var(--ligne); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: 8px 10px; text-align: start; border-bottom: 1px solid var(--ligne); white-space: nowrap; }
+td form { margin: 0; }

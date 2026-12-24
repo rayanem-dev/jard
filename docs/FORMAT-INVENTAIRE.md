@@ -10,7 +10,7 @@ Ce format permet à Sila, Madar, Nadi, Lamsa, Masar, Boutika, Horeca et aux autr
 2. **Identifiants stables et uniques** (ULID ou UUID), créés par l'application émettrice. Réenvoyer le même objet ne crée pas de doublon.
 3. **Quantités et montants en texte décimal** (`"2.5"`, jamais un nombre flottant).
 4. **Dates** en ISO 8601 UTC (`2026-03-14T09:30:00Z`).
-5. **Aucun prix inventé** : `prix` et `devise` (ISO 4217) sont absents tant que personne ne les a saisis.
+5. **Aucun prix inventé** : `prix_achat` et `devise` (ISO 4217) sont absents tant que personne ne les a saisis.
 6. **Libellés** : texte simple, ou objet `{"fr": "…", "en": "…", "ar": "…"}`. Le français sert de repli.
 
 ## 2. Enveloppe
@@ -71,8 +71,9 @@ Chaque tableau est facultatif : une application peut n'envoyer que des mouvement
 | `pieces_par_unite` | non | conditionnement : nombre de pièces dans une `unite` (ex. `"24"` par carton) |
 | `codes_barres` | non | liste (EAN, Code 128, QR) |
 | `seuil_alerte` | non | quantité sous laquelle alerter |
-| `prix`, `devise` | non | saisis par le client uniquement |
 | `actif` | oui | on désactive, on ne supprime pas |
+| `prix_achat`, `devise` | non | réservé à la valorisation ; jamais prérempli |
+| `lot`, `peremption` (sur un mouvement) | non | réservés, hors version 1 |
 | `ext` | non | champs propres à une application : `{"horeca": {…}}` |
 
 ### Emplacement

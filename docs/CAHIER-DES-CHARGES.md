@@ -5,6 +5,25 @@ Statut : **proposition de cadrage**, à valider. Règles générales : `docs/NOU
 ## 1. Objet
 Inventaire et stock pour tout métier, à la fois application autonome et socle d'inventaire de l'écosystème JawlaDev. Adresse : `https://jard.jawladev.com/`. Interface FR (source), EN, AR (RTL).
 
+## 1 bis. Modèle : l'inventaire de DashBoard-Infra-v2
+
+Le propriétaire veut que Jard s'inspire de l'inventaire de cette application interne. Son déroulé est la référence du comptage de Jard (généralisé, sans vocabulaire ni donnée d'origine).
+
+| Dans l'application d'origine | Dans Jard |
+|---|---|
+| Exercice annuel, ouvert puis clôturé | **Campagne d'inventaire** : nom libre, ouverte puis clôturée, en lecture seule ensuite |
+| Import Excel : fichier global ou liste d'écarts, avec aperçu et positions à confirmer | Même assistant d'import, colonnes à associer librement |
+| Onglets Articles, Importer, Positions, Statistiques, Rapport, Exporter | Mêmes onglets dans une campagne |
+| Chiffres en tête : articles, positions, trouvés (%), non trouvés, valeur | Mêmes tuiles ; la valeur seulement si des prix d'achat sont saisis |
+| « Trouvé : où ? » par tout utilisateur, motif et photo facultatifs | Idem, plus le scan du code et le comptage en quantité |
+| La saisie ordinaire ne change que l'emplacement et le statut | Même règle côté serveur ; le reste est réservé au gestionnaire |
+| Positions qui se ressemblent, fusion, renommage, écritures mémorisées | Idem pour les emplacements |
+| Historique par article, annulation tracée | Idem |
+| Fiche téléphone : une carte par article | Idem (390 px) |
+| Rapport imprimable avec photos ; Excel coloré (vert trouvé, orange non trouvé) | Idem, à l'en-tête de la société cliente |
+| Retrouvés par jour, rythme, fin estimée, podium | Idem (suivi de campagne) |
+| Réinjection des emplacements dans le fichier global | Réexport du fichier importé, emplacements mis à jour, colonne « Inventaire » |
+
 ## 2. Métiers visés
 | Métier | Besoin principal | Suivi |
 |---|---|---|
@@ -76,16 +95,16 @@ Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe T
 
 ## 11. Lots proposés
 1. Socle : multisite, connexion, profils, trois langues.
-2. Articles, emplacements, mouvements, seuils.
-3. Comptage et écarts.
-4. Scan, étiquettes, import / export.
-5. API d'échange et console.
+2. Articles, emplacements (fusion comprise), historique, import Excel avec aperçu.
+3. Campagne d'inventaire sur le modèle du § 1 bis : « Trouvé : où ? », photos, comptage en quantité, hors ligne, clôture.
+4. Statistiques, suivi de campagne, rapport, exports ; mouvements de stock et seuils.
+5. Scan, étiquettes, API d'échange et console.
 6. Démo, contrat vitrine, TWA, brique `lib`.
 
-## 12. Questions au propriétaire
-1. Comptage **hors ligne** sur téléphone dès la version 1 ? (cela change nettement l'effort)
-2. Stock négatif : refusé ou signalé par défaut ?
-3. Valorisation du stock (prix d'achat, valeur totale) en version 1, ou quantités seules ?
-4. Lots et dates de péremption (cuisine, salon) en version 1 ?
-5. Quelle application branchée en premier sur le format : Boutika, Horeca ou une autre ?
-6. Offres et limites (utilisateurs, articles, emplacements) : à saisir par le propriétaire.
+## 12. Décisions transmises par JawlaDev (réponses du propriétaire, 24/12)
+1. Comptage hors ligne sur téléphone dès la v1, sans double comptage.
+2. Stock négatif signalé par défaut ; « refuser » au choix de chaque société.
+3. Quantités d'abord ; prix d'achat facultatif par article ; valeur totale plus tard.
+4. Lots et péremption hors v1 ; champs réservés dans le format.
+5. Première application branchée : Sila, puis Tamwin (ex-Horeca).
+6. Offres et limites non fixées : limites configurables, sans valeur par défaut.

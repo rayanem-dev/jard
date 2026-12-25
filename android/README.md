@@ -2,6 +2,8 @@
 
 Compilation manuelle : Actions → « Android (paquet signé Jard) ». Rien n'est envoyé au Play Store.
 
+Essayé hors GitHub le 25/12 avec une clé jetable : APK et AAB compilés (`minSdk` 24, `targetSdk` 36). Le workflow lui-même n'a pas encore tourné.
+
 À faire par le propriétaire (aucune clé dans le dépôt ni dans une conversation) :
 1. Créer la clé : `keytool -genkeypair -v -keystore jard-android.keystore -alias jard -keyalg RSA -keysize 2048 -validity 10000`, et la conserver hors du dépôt.
 2. Secrets GitHub : `ANDROID_KEYSTORE_B64` (le fichier en base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.

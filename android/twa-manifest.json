@@ -13,6 +13,7 @@
   "navigationDividerColorDark": "#16598D",
   "backgroundColor": "#FFFFFF",
   "enableNotifications": false,
+  "minSdkVersion": 24,
   "startUrl": "/",
   "iconUrl": "https://jard.jawladev.com/icon-512.png",
   "maskableIconUrl": "https://jard.jawladev.com/icon-maskable-512.png",

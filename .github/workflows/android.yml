@@ -37,6 +37,11 @@ jobs:
           yes | bubblewrap update --skipVersionUpgrade
           # le projet généré cite encore jcenter (service fermé)
           sed -i 's/jcenter()/mavenCentral()/g' build.gradle
+          # R8 renomme une classe d'androidbrowserhelper : l'application planterait au lancement
+          sed -i 's/minifyEnabled true/minifyEnabled false/g' app/build.gradle
+          ! grep -q 'minifyEnabled true' app/build.gradle || { echo "minifyEnabled est encore actif"; exit 1; }
+          # sans cette activité (enableSiteSettingsShortcut: true), l'application plante aussi au lancement
+          grep -q 'ManageDataLauncherActivity' app/src/main/AndroidManifest.xml || { echo "ManageDataLauncherActivity absente du manifeste"; exit 1; }
           # Maven Central répond parfois « 429 » : on relance (les fichiers déjà reçus restent en cache).
           for i in 1 2 3 4; do bubblewrap build --skipPwaValidation < /dev/null && break || { [ "$i" = 4 ] && exit 1; sleep 30; }; done
       - uses: actions/upload-artifact@v4

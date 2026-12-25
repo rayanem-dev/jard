@@ -1,0 +1,35 @@
+# Parcours complets (PHP + MariaDB + Chromium). Aucun secret : base jetable créée pour l'occasion.
+name: Tests
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11
+        env: { MARIADB_ROOT_PASSWORD: essai, MARIADB_DATABASE: jard_test }
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+    env:
+      JARD_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=jard_test;charset=utf8mb4
+      JARD_TEST_USER: root
+      JARD_TEST_PASS: essai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Installer Playwright
+        run: |
+          npm i --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Socle
+        run: node tests/socle.js
+      - name: Base vide
+        run: mysql -h127.0.0.1 -uroot -pessai -e 'DROP DATABASE jard_test; CREATE DATABASE jard_test CHARACTER SET utf8mb4'
+      - name: Lots
+        run: node tests/lots.js

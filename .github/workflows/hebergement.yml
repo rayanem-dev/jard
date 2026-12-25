@@ -52,3 +52,11 @@ jobs:
           server-dir: ${{ vars.FTP_DIR }}
       - name: Mettre le schéma à jour
         run: curl -fsS --retry 3 --data-urlencode "key=$INSTALL_KEY" https://jard.jawladev.com/install.php
+      - name: Vérifier que le site répond et que le code privé est fermé
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 https://jard.jawladev.com/index.php)
+          [ "$code" = 200 ] || { echo "::error::index.php répond $code au lieu de 200"; exit 1; }
+          for f in app/config.php app/schema.sql; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://jard.jawladev.com/$f")
+            [ "$code" = 403 ] || { echo "::error::$f répond $code au lieu de 403"; exit 1; }
+          done

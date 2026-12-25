@@ -1,7 +1,13 @@
 # Appli Android (TWA, Bubblewrap) : compilation MANUELLE, avec la clé de signature du propriétaire (secrets GitHub). Rien n'est publié sur le Play Store par ce workflow.
 # Secrets à créer (Settings → Secrets and variables → Actions) : ANDROID_KEYSTORE_B64 (le fichier .keystore en base64), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
 name: Android (paquet signé Jard)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : clé jetable, rien n'est conservé (aucun secret nécessaire)"
+        type: boolean
+        default: false
 permissions: { contents: read }
 jobs:
   android:
@@ -13,12 +19,15 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
+        with: { packages: '' }   # le paquet « tools » demandé par défaut n'existe plus
       - name: Vérifier la présence des secrets
+        if: ${{ !inputs.essai }}
         env: { K: '${{ secrets.ANDROID_KEYSTORE_B64 }}', P: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}', A: '${{ secrets.ANDROID_KEY_ALIAS }}', Q: '${{ secrets.ANDROID_KEY_PASSWORD }}' }
         run: |
           for v in K P A Q; do [ -n "${!v}" ] || { echo "Secret Android manquant : le propriétaire doit les créer (voir android/README.md)."; exit 1; }; done
       - name: Compiler
         env:
+          ESSAI: ${{ inputs.essai }}
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -32,7 +41,16 @@ jobs:
           mkdir -p ~/.bubblewrap && printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
           npm i -g @bubblewrap/cli@1.28.1
           mkdir build-android && cp android/twa-manifest.json build-android/ && cd build-android
-          echo "$KEYSTORE_B64" | base64 -d > jard-android.keystore
+          if [ "$ESSAI" = true ]; then
+            # clé jetable ; icônes et manifeste lus dans web/ (le site n'a pas besoin d'être en ligne)
+            export BUBBLEWRAP_KEYSTORE_PASSWORD=essai-jetable BUBBLEWRAP_KEY_PASSWORD=essai-jetable KEY_ALIAS=jard
+            keytool -genkeypair -keystore jard-android.keystore -alias jard -keyalg RSA -keysize 2048 -validity 2 -storepass essai-jetable -keypass essai-jetable -dname CN=Essai
+            php -S 127.0.0.1:8790 -t ../web > /dev/null 2>&1 &
+            sleep 1
+            sed -i -E 's#https://jard.jawladev.com/(icon[^"]*|manifest.json)#http://127.0.0.1:8790/\1#' twa-manifest.json
+          else
+            echo "$KEYSTORE_B64" | base64 -d > jard-android.keystore
+          fi
           node -e "const f='twa-manifest.json',m=JSON.parse(require('fs').readFileSync(f));m.signingKey.alias=process.env.KEY_ALIAS;require('fs').writeFileSync(f,JSON.stringify(m,null,2))"
           yes | bubblewrap update --skipVersionUpgrade
           # le projet généré cite encore jcenter (service fermé)
@@ -44,7 +62,13 @@ jobs:
           grep -q 'ManageDataLauncherActivity' app/src/main/AndroidManifest.xml || { echo "ManageDataLauncherActivity absente du manifeste"; exit 1; }
           # Maven Central répond parfois « 429 » : on relance (les fichiers déjà reçus restent en cache).
           for i in 1 2 3 4; do bubblewrap build --skipPwaValidation < /dev/null && break || { [ "$i" = 4 ] && exit 1; sleep 30; }; done
+      - name: Vérifier le paquet
+        run: |
+          aapt="$ANDROID_HOME/build-tools/36.1.0/aapt2"
+          "$aapt" dump xmltree --file AndroidManifest.xml build-android/app-release-signed.apk | grep -q ManageDataLauncherActivity
+          "$aapt" dump badging build-android/app-release-signed.apk | grep -E "^package|targetSdk"
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.essai }}
         with:
           name: jard-android
           path: |

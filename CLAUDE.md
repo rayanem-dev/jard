@@ -15,3 +15,6 @@ Répondre et écrire les commits en français. Interface en français (source), 
 
 ## Tenue du code
 Tests, livraison et version : voir `README.md`. Interface FR (source) / EN / AR, mêmes clés dans `web/app/lang/`.
+
+## Fusion (décision du propriétaire, 25/12)
+Chaque livraison est fusionnée directement sur `main`, sans redemander, une fois les tests réussis. La publication (workflow FTPS) reste à lancement manuel.

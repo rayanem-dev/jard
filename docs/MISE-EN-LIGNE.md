@@ -23,7 +23,7 @@ Secrets :
 Variable : `FTP_DIR` = dossier web du sous-domaine sur le serveur (ex. `jard.jawladev.com/`), obligatoire.
 
 ## 3. Publier
-1. Actions → « Publier sur jard.jawladev.com (FTPS) » → Run workflow (branche `main`). Le workflow sauvegarde (si l'application est déjà en ligne), envoie `web/`, met le schéma à jour et vérifie que `index.php` répond 200 et que les fichiers privés répondent 403.
+1. Actions → « Publier sur jard.jawladev.com (FTPS) » → Run workflow (branche `main`). Le workflow sauvegarde (arrêt seulement si l'application est installée et que la sauvegarde échoue ; sinon simple avertissement), envoie `web/`, met le schéma à jour et vérifie que `index.php` répond 200 et que les fichiers privés répondent 403.
 2. Créer le compte éditeur, une seule fois, depuis votre ordinateur (remplacer les trois valeurs) :
 
 ```bash

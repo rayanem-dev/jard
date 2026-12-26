@@ -21,7 +21,8 @@ JARD_TEST_DSN=… JARD_TEST_USER=… JARD_TEST_PASS=… node tests/lots.js
 ```bash
 JARD_TEST_DSN=… JARD_TEST_USER=… JARD_TEST_PASS=… node tests/parcours.js
 ```
-Les trois tournent aussi sur GitHub à chaque envoi (workflow « Tests »).
+`node tests/sauvegarde-avant.js` (sans base) vérifie quand la publication s'arrête.
+Tous tournent aussi sur GitHub à chaque envoi (workflow « Tests »).
 
 ## Mise en ligne
 `docs/MISE-EN-LIGNE.md`.

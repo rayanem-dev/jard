@@ -20,7 +20,7 @@ jobs:
       - name: Vérifier les réglages
         run: |
           [ -n "$FTP_DIR" ] || { echo "::error::La variable FTP_DIR est vide"; exit 1; }
-          [ -n "$INSTALL_KEY" ] || { echo "::error::Le secret INSTALL_KEY est vide"; exit 1; }
+          [ "${#INSTALL_KEY}" -ge 32 ] || { echo "::error::Le secret INSTALL_KEY doit faire 32 caractères au moins"; exit 1; }
       - uses: actions/checkout@v4
       - name: Sauvegarde avant publication
         if: env.JAWLA_ADMIN_KEY != ''
@@ -51,10 +51,12 @@ jobs:
           local-dir: ./web/
           server-dir: ${{ vars.FTP_DIR }}
       - name: Mettre le schéma à jour
-        run: curl -fsS --retry 3 --data-urlencode "key=$INSTALL_KEY" https://jard.jawladev.com/install.php
+        run: |
+          curl -fsS --retry 3 --data-urlencode "key=$INSTALL_KEY" https://jard.jawladev.com/install.php || {
+            echo "::error::install.php a échoué. 404 : FTP_DIR n'est pas la racine du sous-domaine, ou INSTALL_KEY refusée. 500 : identifiants de la base (DB_*)."; exit 1; }
       - name: Vérifier que le site répond et que le code privé est fermé
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 https://jard.jawladev.com/index.php)
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 'https://jard.jawladev.com/index.php?p=connexion')
           [ "$code" = 200 ] || { echo "::error::index.php répond $code au lieu de 200"; exit 1; }
           for f in app/config.php app/schema.sql; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://jard.jawladev.com/$f")

@@ -1,0 +1,23 @@
+# Crée le compte éditeur, une seule fois, sans ligne de commande. Lancement manuel.
+# Secrets : INSTALL_KEY (déjà saisi), EDITEUR_EMAIL, EDITEUR_MDP (10 à 72 caractères). Rien n'est écrit dans le dépôt ni affiché.
+name: Créer le compte éditeur
+on: workflow_dispatch
+permissions: {}
+jobs:
+  compte:
+    runs-on: ubuntu-latest
+    env:
+      INSTALL_KEY: ${{ secrets.INSTALL_KEY }}
+      EDITEUR_EMAIL: ${{ secrets.EDITEUR_EMAIL }}
+      EDITEUR_MDP: ${{ secrets.EDITEUR_MDP }}
+    steps:
+      - name: Créer le compte
+        run: |
+          [ -n "$INSTALL_KEY" ] && [ -n "$EDITEUR_EMAIL" ] || { echo "::error::Secrets à saisir : EDITEUR_EMAIL et EDITEUR_MDP"; exit 1; }
+          [ "${#EDITEUR_MDP}" -ge 10 ] && [ "${#EDITEUR_MDP}" -le 72 ] || { echo "::error::EDITEUR_MDP doit faire de 10 à 72 caractères"; exit 1; }
+          reponse=$(printf '%s' "$EDITEUR_MDP" | curl -fsS --data-urlencode "key=$INSTALL_KEY" --data-urlencode "email=$EDITEUR_EMAIL" --data-urlencode "mdp@-" "${ADRESSE:-https://jard.jawladev.com}/install.php") || { echo "::error::Le site a refusé la demande (clé d'installation ou base)"; exit 1; }
+          case "$reponse" in
+            *"Compte éditeur créé"*) echo "::notice::Compte créé. Connectez-vous sur https://jard.jawladev.com/ avec le code ADMIN." ;;
+            *"non créé"*) echo "::error::Adresse ou mot de passe refusé"; exit 1 ;;
+            *) echo "::warning::Un compte éditeur existe déjà : rien n'a été changé." ;;
+          esac

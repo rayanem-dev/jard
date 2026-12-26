@@ -1,5 +1,6 @@
 # Jard (modèle JawlaDev, lib/hebergement).
 
+# /.well-known/ (liaison Android, certificat) reste ouvert à tous.
 # HTTPS obligatoire (certificat AutoSSL du sous-domaine actif).
 RewriteEngine On
 RewriteCond %{HTTPS} off
@@ -38,6 +39,12 @@ Options -Indexes
   # Politique de contenu (CSP) : à adapter à l'application (scripts, images, API Apps Script) puis à tester avec le parcours complet.
   # Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 </IfModule>
+<FilesMatch "^assetlinks\.json$">
+  Require all granted
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
 # Jamais de fichiers de travail, de sauvegardes ni de fichiers cachés servis au public.
 <FilesMatch "(^\.|\.(md|yml|yaml|sh|log|bak|sql|lock|env|map)$)">
   Require all denied

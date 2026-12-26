@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "2026.12.26.2",
+   "date": "2026-12-26",
+   "fr": [
+    "Préparation de l’application Android."
+   ],
+   "en": [
+    "Getting ready for the Android app."
+   ],
+   "ar": [
+    "التحضير لتطبيق أندرويد."
+   ]
+  },
+  {
    "version": "2026.12.26.1",
    "date": "2026-12-26",
    "fr": [

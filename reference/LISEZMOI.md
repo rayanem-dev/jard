@@ -1,1 +1,0 @@
-Extrait de `dashboard-infra-v2-code` (usage interne d'origine) : le moteur pur d'inventaire (positions, historique sans écrasement, fusion de positions, articles non trouvés par année) et son test. À généraliser : retirer le vocabulaire propre à l'entreprise d'origine (structure, imputation, code SH…), garder les principes. Aucune donnée réelle ne doit entrer dans ce dépôt.

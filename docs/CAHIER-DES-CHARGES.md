@@ -58,7 +58,7 @@ Un seul logiciel : le métier choisi à l'ouverture ne règle que les catégorie
 10. Utilisateurs, réglages, clés d'échange, aide (Naïm).
 
 ## 5. Modèle de données multisite (MySQL)
-Proposition : **base commune avec une colonne `client_id`** sur chaque table métier, comme Mahd (`docs/reference/mahd/`). Le filtre par client passe par une seule couche d'accès, testée pour l'isolation entre clients.
+Proposition : **base commune avec une colonne `client_id`** sur chaque table métier, comme Mahd. Le filtre par client passe par une seule couche d'accès, testée pour l'isolation entre clients.
 
 - Commun : `clients`, `licences`, `editeurs`, `journal_admin`.
 - Métier (avec `client_id`) : `utilisateurs`, `categories`, `articles`, `codes_barres`, `emplacements`, `mouvements`, `stocks`, `comptages`, `comptage_lignes`, `cles_api`, `journal`.
@@ -71,11 +71,9 @@ Règles :
 - Quantités en `DECIMAL(18,3)`.
 
 ## 6. Reprise du moteur de référence
-`reference/inventaire-moteur.js` suit des objets unitaires et leur position. À garder : historique sans écrasement, annulation tracée, fusion d'emplacements avec alias, analyse d'un import avant application. À ajouter : quantités, unités, comptages avec écarts. À retirer : structure, imputation, code SH, indice, format « amortissable ».
+Le moteur de référence (retiré du dépôt, visible dans l'historique Git) suit des objets unitaires et leur position. À garder : historique sans écrasement, annulation tracée, fusion d'emplacements avec alias, analyse d'un import avant application. À ajouter : quantités, unités, comptages avec écarts. À retirer : structure, imputation, code SH, indice, format « amortissable ».
 
 Le moteur final sera écrit en PHP (serveur, fait foi) avec un module JavaScript pur pour l'aperçu, les deux vérifiés par les mêmes cas de test.
-
-Note : les 21 tests de référence passent, à condition de corriger le chemin d'import (`reference/inventaire.test.js` pointe vers `../../../js/`, absent ici).
 
 ## 7. Réutilisation de `rayanem-dev/lib`
 `basdepage`, `boutoninstaller`, `naim` (avec `naim-kb.json`), `themedynamique`, modèle `hebergement/`, sauvegardes multisites. Copiées telles quelles. Aucun chevauchement de boutons flottants (contrôle par mesure à 390 px et sur ordinateur).
@@ -84,11 +82,11 @@ Brique `inventaire` à proposer ensuite à la session « Librairie » : module J
 
 ## 8. API
 - **Échange entre applications** : voir `FORMAT-INVENTAIRE.md`, § 7.
-- **Console JawlaDev** (contrat : `docs/reference/API-ADMIN-APPS.md`) : `GET /jawla-admin/v1/ping` et `/clients` ; `POST /evaluation` et `/licence` (prolonger, fin, suspendre, réactiver, convertir). Signature `X-JD-Time` (±120 s), `X-JD-Nonce` à usage unique, `X-JD-Sig` ; `X-JD-Idem` pour les actions. Aucune suppression, aucun mot de passe ni donnée métier.
-- **Sauvegardes** (`docs/reference/SAUVEGARDES-MULTISITES.md`) : routes `sauvegardes`, `sauvegarde`, `restauration` ; 7 quotidiennes + 12 mensuelles, fichiers chiffrés hors du dossier web, manifeste par espace, sauvegarde automatique avant restauration.
+- **Console JawlaDev** (contrat : `API-ADMIN-APPS.md` de la vitrine) : `GET /jawla-admin/v1/ping` et `/clients` ; `POST /evaluation` et `/licence` (prolonger, fin, suspendre, réactiver, convertir). Signature `X-JD-Time` (±120 s), `X-JD-Nonce` à usage unique, `X-JD-Sig` ; `X-JD-Idem` pour les actions. Aucune suppression, aucun mot de passe ni donnée métier.
+- **Sauvegardes** (`SAUVEGARDES-MULTISITES.md` de la vitrine) : routes `sauvegardes`, `sauvegarde`, `restauration` ; 7 quotidiennes + 12 mensuelles, fichiers chiffrés hors du dossier web, manifeste par espace, sauvegarde automatique avant restauration.
 
 ## 9. Android (TWA)
-Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe TWA `com.jawladev.jard` avec `/.well-known/assetlinks.json`, sur le modèle `docs/reference/pompa-android/` (Bubblewrap, construit par GitHub Actions). Scan par la caméra dans la page. Hors ligne en version 1 : consultation seulement (à confirmer, voir questions).
+Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe TWA `com.jawladev.jard` avec `/.well-known/assetlinks.json`, sur le modèle de Pompa (Bubblewrap, construit par GitHub Actions). Scan par la caméra dans la page. Hors ligne en version 1 : consultation seulement (à confirmer, voir questions).
 
 ## 10. Contrat vitrine et qualité
 `version.json`, `icon-512.png`, `nouveautes.json`, `naim-kb.json`, `.htaccess` de `lib`, version `AAAA.MM.JJ.n`, démo « Société Démo » (données fictives, remise à zéro chaque nuit), parcours de test complet FR / EN / AR, clair / sombre, 390 px. Kit commercial propre à Jard.
@@ -109,11 +107,11 @@ Application web installable d'abord (`manifest.json`, `sw.js`), puis enveloppe T
 5. Première application branchée : Sila, puis Tamwin (ex-Horeca).
 6. Offres et limites non fixées : limites configurables, sans valeur par défaut.
 
-## 13. État de réalisation (24/12, version 2026.12.24.2)
+## 13. État de réalisation (26/12, version 2026.12.26.1)
 
 Fait et vérifié par les tests : lots 1 à 4, étiquettes QR, API d'échange, console, sauvegardes, démo, aide et `naim-kb.json`, thème de saison, kit (`kit/`).
 
-Écrit mais non exécuté (demande les réglages du propriétaire) : publication FTPS, application Android.
+Publication FTPS : écrite, non exécutée (réglages du propriétaire, `docs/MISE-EN-LIGNE.md`). Android : compilation d'essai réussie sur GitHub, pas encore essayée sur un téléphone.
 
 Écarts avec ce cahier, à faire plus tard :
 - catégories en texte libre (pas d'écran dédié) et pas de réglage par métier ;

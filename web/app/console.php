@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-/* Routes clients / évaluation / licence de la console JawlaDev (docs/reference/API-ADMIN-APPS.md). Aucune suppression, aucune donnée métier. */
+/* Routes clients / évaluation / licence de la console JawlaDev (API-ADMIN-APPS.md de la vitrine). Aucune suppression, aucune donnée métier. */
 
 trait JawlaClients
 {

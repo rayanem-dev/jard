@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "2026.12.26.1",
+   "date": "2026-12-26",
+   "fr": [
+    "Stocks bas plus lisibles en thème sombre.",
+    "Décor des fêtes sans message d’erreur dans le navigateur."
+   ],
+   "en": [
+    "Low stock is easier to read in the dark theme.",
+    "Holiday decoration no longer causes browser errors."
+   ],
+   "ar": [
+    "المخزون المنخفض أوضح في المظهر الداكن.",
+    "زينة الأعياد دون رسائل خطأ في المتصفح."
+   ]
+  },
+  {
    "version": "2026.12.24.2",
    "date": "2026-12-24",
    "fr": [

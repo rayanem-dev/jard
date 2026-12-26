@@ -10,6 +10,9 @@ RewriteRule ^jawla-admin/v1/(ping|clients|evaluation|licence|sauvegardes|sauvega
 RewriteRule ^jawla-admin/v1/sauvegardes/S[0-9]{14}[a-f0-9]{8}/fichier/?$ jawla-admin.php [L]
 RewriteRule ^jawla-admin/v1/telechargement/[a-f0-9]{32}$ jawla-admin.php [L]
 RewriteRule ^api/v1/inventaire$ api.php [L]
+# Interrupteur du décor des fêtes : créer themedynamique.json sur le serveur pour le changer (jamais écrasé par la publication).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^themedynamique\.json$ themedynamique-defaut.json [L]
 
 <IfModule mod_headers.c>
   # Toujours relire la page, le service worker, le manifeste et la version.

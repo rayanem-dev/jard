@@ -49,6 +49,7 @@ a.lien-carte { text-decoration: none; color: var(--texte); }
 .histo p { margin: 0; }
 .histo.annule { opacity: .55; text-decoration: line-through; }
 .bas { color: #c0392b; font-weight: 700; }
+:root[data-theme="dark"] .bas { color: #ff8a7a; }
 tr.inactif { opacity: .5; }
 td { white-space: normal !important; }
 .histogramme { display: flex; align-items: flex-end; gap: 3px; height: 90px; }

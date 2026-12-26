@@ -33,3 +33,7 @@ jobs:
         run: mysql -h127.0.0.1 -uroot -pessai -e 'DROP DATABASE jard_test; CREATE DATABASE jard_test CHARACTER SET utf8mb4'
       - name: Lots
         run: node tests/lots.js
+      - name: Base vide
+        run: mysql -h127.0.0.1 -uroot -pessai -e 'DROP DATABASE jard_test; CREATE DATABASE jard_test CHARACTER SET utf8mb4'
+      - name: Parcours complet (profils, langues, clair et sombre, téléphone et ordinateur)
+        run: node tests/parcours.js

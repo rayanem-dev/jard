@@ -18,10 +18,17 @@ JARD_TEST_DSN=… JARD_TEST_USER=… JARD_TEST_PASS=… node tests/socle.js
 ```bash
 JARD_TEST_DSN=… JARD_TEST_USER=… JARD_TEST_PASS=… node tests/lots.js
 ```
+```bash
+JARD_TEST_DSN=… JARD_TEST_USER=… JARD_TEST_PASS=… node tests/parcours.js
+```
+Les trois tournent aussi sur GitHub à chaque envoi (workflow « Tests »).
+
+## Mise en ligne
+`docs/MISE-EN-LIGNE.md`.
 
 ## À chaque livraison
 1. Incrémenter `web/version.json` et ajouter l'entrée en tête de `web/nouveautes.json`.
 2. `php tools/naim-kb.php` (l'aide est dans `web/app/aide_source.php`).
-3. Rejouer les deux tests.
+3. Rejouer les trois tests.
 
 Briques de `rayanem-dev/lib` copiées telles quelles : `basdepage` 3.33.1, `boutoninstaller` 1.3.0, `naim`, `themedynamique`, `sauvegardes` (seul `JawlaAdmin.php` est complété).

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       essai:
-        description: "Essai : clé jetable, rien n'est conservé (aucun secret nécessaire)"
+        description: "Essai : clé jetable, APK testé sur émulateur, gardé 7 jours (aucun secret nécessaire)"
         type: boolean
         default: false
 permissions: { contents: read }
@@ -42,12 +42,12 @@ jobs:
           npm i -g @bubblewrap/cli@1.28.1
           mkdir build-android && cp android/twa-manifest.json build-android/ && cd build-android
           if [ "$ESSAI" = true ]; then
-            # clé jetable ; icônes et manifeste lus dans web/ (le site n'a pas besoin d'être en ligne)
+            # clé jetable ; icônes lues dans web/ (le manifeste garde l'adresse du vrai site, elle est inscrite dans l'APK)
             export BUBBLEWRAP_KEYSTORE_PASSWORD=essai-jetable BUBBLEWRAP_KEY_PASSWORD=essai-jetable KEY_ALIAS=jard
             keytool -genkeypair -keystore jard-android.keystore -alias jard -keyalg RSA -keysize 2048 -validity 2 -storepass essai-jetable -keypass essai-jetable -dname CN=Essai
             php -S 127.0.0.1:8790 -t ../web > /dev/null 2>&1 &
             sleep 1
-            sed -i -E 's#https://jard.jawladev.com/(icon[^"]*|manifest.json)#http://127.0.0.1:8790/\1#' twa-manifest.json
+            sed -i -E 's#https://jard.jawladev.com/(icon[^"]*)#http://127.0.0.1:8790/\1#' twa-manifest.json
           else
             echo "$KEYSTORE_B64" | base64 -d > jard-android.keystore
           fi
@@ -67,6 +67,9 @@ jobs:
           aapt="$ANDROID_HOME/build-tools/36.1.0/aapt2"
           "$aapt" dump xmltree --file AndroidManifest.xml build-android/app-release-signed.apk | grep -q ManageDataLauncherActivity
           "$aapt" dump badging build-android/app-release-signed.apk | grep -E "^package|targetSdk"
+          "$aapt" dump resources build-android/app-release-signed.apk > ressources.txt
+          grep -q 'https://jard.jawladev.com/manifest.json' ressources.txt
+          ! grep -q '127.0.0.1' ressources.txt || { echo "Adresse locale inscrite dans l'APK"; exit 1; }
       # Essai seulement (aucun secret dans ce cas) : l'application se lance-t-elle sur Android 14 ?
       - name: Activer l'accélération de l'émulateur
         if: ${{ inputs.essai }}
@@ -81,6 +84,14 @@ jobs:
           target: google_apis
           arch: x86_64
           script: bash tools/essai-apk.sh
+      # APK d'essai (clé jetable, non publiable) : gardé 7 jours, seulement s'il s'est lancé sur l'émulateur
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.essai }}
+        with:
+          name: jard-apk-essai
+          path: build-android/app-release-signed.apk
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ !inputs.essai }}
         with:
